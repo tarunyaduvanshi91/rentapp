@@ -4,10 +4,17 @@ import 'package:myapp/main.dart';
 import 'package:myapp/properties/property_list_page.dart';
 import 'package:myapp/tenants/tenant_list_page.dart';
 
+import 'mock_asset_bundle.dart';
+
 void main() {
   testWidgets('MainPage initial state and navigation test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: MockAssetBundle(),
+        child: const MyApp(),
+      ),
+    );
 
     // Verify that the initial page is PropertyListPage
     expect(find.byType(PropertyListPage), findsOneWidget);

@@ -6,267 +6,170 @@ A mobile app to **manage properties, rooms, tenants, rent collection, and receip
 
 ---
 
-## 💡 Current Progress
+## 🎨 UI Analysis from Video
 
-*   **Property Management:** Add and view properties.
-*   **Room Management:** Add and view rooms within a property.
-*   **Tenant Management:** Add and view tenants.
-*   **Bill Generation:** Generate a bill for an occupied room with a detailed breakdown of charges.
-*   **Basic Navigation:** Bottom navigation bar to switch between Properties, Tenants, and Dashboard.
-*   **Dashboard:** Basic dashboard with stats on total properties, total rooms, available rooms, and occupied rooms.
-*   **State Management:** Implemented a `RoomProvider` to manage the list of rooms and share it across the app.
-*   **PDF Generation:** The app can now generate and save PDF receipts.
-*   **Search and Filter:** The `RoomListPage` now has a search bar to filter rooms by tenant name or room name.
-*   **Share Receipt:** The app can now share the generated PDF receipt via WhatsApp or other messaging apps.
+Based on the provided video, the app has a **clean, card-based rent collection flow**.
 
-### Features Implemented
+### Overall Design Language
 
-*   **Property List Page:** Displays a list of properties with their name and address.
-*   **Room List Page:** Displays a list of rooms for a selected property, including room name, type, rent, and tenant name. It also includes a search bar to filter rooms by tenant name or room name.
-*   **Take Rent Page:**
-    *   Displays a list of rooms with their rent details.
-    *   Calendar to switch between months.
-    *   Filter chips to filter rooms based on their payment status (All, Paid Fully, Paid Partially, Not Paid).
-    *   Expandable card to show detailed rent calculation when a new reading is entered.
-    *   Bottom navigation bar to switch between Rooms, Stats, and Utility.
-*   **Receipt Generation:**
-    *   Generated receipt page with detailed bill breakdown.
-    *   Download receipt as a PDF.
-    *   Share receipt via WhatsApp or other messaging apps.
+*   **Material-style UI**
+*   Light background
+*   Rounded cards
+*   Clear typography (similar to Poppins / Roboto)
+*   Color-coded payment status (Paid / Due / Partial)
 
 ---
 
-## 🎨 UI/UX Design
+## 💻 Screen Layout from the Video
 
-*   **Modern and Intuitive:** The app will have a clean and modern design, with a focus on user experience.
-*   **Responsive:** The app will be responsive and adapt to different screen sizes.
-*   **Colors:** The app will use a color palette based on the screenshots provided by the user.
-*   **Typography:** The app will use the Poppins font from Google Fonts for a clean and readable look.
-*   **Icons:** The app will use Material Design icons to enhance the user's understanding of the app's features.
+### A. Home / Take Rent Screen (Main Focus)
 
----
+**Top Section**
 
-## 🧩 Core Modules (High Level)
+*   App title / Property name
+*   Month selector (← Jan 2026 →)
+*   Calendar-style month switch
 
-1.  **Property Management**
-2.  **Room Management**
-3.  **Tenant Management**
-4.  **Take Rent (Rent Collection)**
-5.  **Receipt / Bill Generation**
-6.  **Dashboard & Stats**
-7.  **Settings & Utilities**
+**Filter Section**
 
----
+*   Chips / Tabs:
+    *   `All`
+    *   `Paid`
+    *   `Partial`
+    *   `Not Paid`
+*   Active filter highlighted with accent color
 
-## 1️⃣ Property Module
+**Room / Tenant List (Scrollable)**
+Each item is shown as a **card**:
 
-### Features
+**Card Contents**
 
-*   Add Property
-*   Edit / Delete Property
-*   View Property Details
-
-### Property Fields
-
-*   Property Name
-*   Address
-*   Owner Name
-*   Mobile Number
-*   Email (optional)
-*   Electricity Rate (₹/unit)
-*   Water Charges (monthly)
-*   WiFi / Other Charges
-*   Bill Generation Day
-
-📌 **Each property contains multiple rooms**
-
----
-
-## 2️⃣ Room Management Module
-
-### Features
-
-*   List Available Rooms
-*   Add New Room
-*   Edit Room Details
-*   Room Availability Status
-
-### Room Fields
-
-*   Room No / Name (A-1, A-2, etc.)
-*   Floor (optional)
-*   Rent Amount
-*   Deposit Amount
-*   Electricity Meter No
-*   Previous Meter Reading
-*   Room Status
-    *   🟢 Available
-    *   🔴 Occupied
-
-📌 **Room → Assigned to one tenant at a time**
-
----
-
-## 3️⃣ Tenant Management Module
-
-### Features
-
-*   Add Tenant
-*   Assign Tenant to Room
-*   Update Tenant
-*   Vacate Tenant
-
-### Tenant Fields
-
+*   Room Name (e.g. Room 101)
 *   Tenant Name
-*   Mobile Number
-*   ID Proof (optional)
-*   Move-in Date
-*   Room Assigned
-*   Deposit Paid
+*   Monthly Rent
+*   Paid Amount
+*   Due Amount (highlighted in red if unpaid)
+*   Status badge:
+    *   ✅ Paid
+    *   ⚠️ Partial
+    *   ❌ Not Paid
 
----
+**Expandable Behavior**
 
-## 4️⃣ Take Rent Module (Main Screen like your screenshot)
+*   Tap card → expands
+*   Shows:
+    *   Rent calculation
+    *   Previous balance
+    *   Current payment input
+    *   Remaining balance
 
-### Rent Listing Screen
+### B. Rent Entry (Expandable Card)
 
-Shows **all rooms with rent status**:
+Inside expanded card:
 
-*   Room No
-*   Tenant Name
-*   Old Balance
+*   Previous Due
 *   Current Month Rent
-*   Electricity Units Used
-*   Paid Amount
-*   Pending Amount
+*   Total Payable
+*   Input field: “Enter Paid Amount”
+*   Auto-calculation:
+    *   Remaining balance
+*   Action buttons:
+    *   **Save Payment**
+    *   **Generate Receipt**
 
-### Filters
+### C. Bottom Navigation (Visible in video)
 
-*   All Rooms
-*   Paid Fully
-*   Paid Partially
-*   Not Paid
+Bottom Nav with icons:
 
-### Search
-
-*   Search by room name or tenant name.
-
-### Rent Calculation Includes
-
-*   Room Rent
-*   Electricity Charges
-*   Water Bill
-*   WiFi / Internet
-*   House Cleaning
-*   Old Balance
-
-📌 **Auto total calculation (like your screenshot)**
+*   🏠 Rooms
+*   📊 Stats
+*   🧾 Utility / Receipts
 
 ---
 
-## 5️⃣ Take Rent – Collect Rent Flow
+## ✨ Features Identified from the Video
 
-### Steps
+### Core Features
 
-1.  Select Property
-2.  Select Room
-3.  Enter:
-    *   Current Meter Reading
-    *   Paid Amount
-    *   Payment Mode (Cash / UPI / Bank)
-4.  App auto-calculates:
-    *   Units Consumed
-    *   Electricity Amount
-    *   Total Bill
-    *   Balance Due
-5.  Click **Generate Receipt**
+✔ Month-wise rent tracking
+✔ Room-wise payment status
+✔ Partial payment support
+✔ Auto due calculation
+✔ Expandable rent detail view
+✔ Clean filter system
 
----
+### UX Features
 
-## 6️⃣ Receipt / Bill Generation Module
-
-### Receipt Features (as per screenshot)
-
-*   Property Details
-*   Bill No (Auto Increment)
-*   Month & Date
-*   Room No & Tenant Name
-*   Item-wise Charges:
-    *   Rent
-    *   Electricity
-    *   Water
-    *   Internet
-    *   Cleaning
-    *   Old Balance
-*   Grand Total
-*   Paid Amount
-*   Balance Due
-
-### Receipt Actions
-
-*   View Receipt
-*   Download PDF
-*   Share via WhatsApp
-*   Print (optional)
-
-### Implementation
-
-The receipt is generated as a PDF using the `pdf` and `path_provider` packages. The `generatePdf` function in `lib/receipts/pdf_generator.dart` creates the PDF and saves it to the device's temporary directory. The `share_plus` package is used to share the generated PDF file.
-
-📌 **Anytime generate receipt for any month**
+✔ Minimal taps to collect rent
+✔ Visual status indicators
+✔ Fast month switching
+✔ Card-based interaction
 
 ---
 
-## 7️⃣ Dashboard & Stats
+## 🚀 Enhancements You Can Add (Strong Recommendations)
 
-### Dashboard Shows
+### 🔹 1. Smart Dashboard (Upgrade)
 
-*   Total Properties
-*   Total Rooms
-*   Available Rooms
-*   Occupied Rooms
-*   Total Rent Collected
-*   Pending Amount
+Add a top dashboard summary:
 
-### Implementation
+*   Total Expected Rent
+*   Total Collected
+*   Total Due
+*   Collection % (progress bar)
 
-The dashboard is implemented using a `DashboardPage` widget. The stats are calculated based on the list of rooms provided by the `RoomProvider`.
+### 🔹 2. Tenant History Drawer
 
-### Monthly Stats
+Tap tenant name → open bottom sheet:
 
-*   Month-wise collection
-*   Tenant-wise pending dues
+*   Payment history
+*   Receipts list
+*   Outstanding balance trend
+
+### 🔹 3. Auto Reminder System
+
+*   WhatsApp reminder button on unpaid cards
+*   Scheduled monthly reminder
+*   Message template auto-filled
+
+### 🔹 4. Receipt Enhancements
+
+*   QR code on receipt
+*   Property logo
+*   Digital signature
+*   Watermark: “Paid / Unpaid”
+
+### 🔹 5. Advanced Filters
+
+Add:
+
+*   Overdue (>30 days)
+*   High due amount
+*   Recently paid
+
+### 🔹 6. Offline-first Mode
+
+*   Allow rent entry without internet
+*   Sync when online
 
 ---
 
-## 8️⃣ Utility & Settings Module
+## 📋 Suggested Screen List (Final App Structure)
 
-### Utilities
-
-*   Electricity Unit Rate
-*   Fixed Charges Setup
-*   Payment Modes
-*   Receipt Format Settings
-
-### App Settings
-
-*   Currency
-*   Language
-*   Backup / Restore
-*   Export Reports (PDF / Excel)
+1.  Splash Screen
+2.  Property List
+3.  Room List
+4.  **Take Rent (Main Screen – from video)**
+5.  Expanded Rent Detail
+6.  Receipt Preview
+7.  Receipt PDF
+8.  Stats & Reports
+9.  Tenant Profile
+10. Settings
 
 ---
 
-## 🔐 User Roles (Optional – Future)
-
-*   Owner
-*   Manager
-*   Accountant
-
----
-
-## 🛠️ Tech Stack (Suggested)
+## 🛠️ Tech Stack
 
 ### Mobile App
 
@@ -289,7 +192,7 @@ The dashboard is implemented using a `DashboardPage` widget. The stats are calcu
 
 ---
 
-## 🚀 Phase-wise Development Plan
+## 📈 Phase-wise Development Plan
 
 ### Phase 1 (MVP)
 
@@ -302,8 +205,8 @@ The dashboard is implemented using a `DashboardPage` widget. The stats are calcu
 ### Phase 2
 
 *   [x] Dashboard
-*   [x] Filters & Reports
-*   [x] WhatsApp Receipt Sharing
+*   [ ] Filters & Reports
+*   [ ] WhatsApp Receipt Sharing
 *   [x] PDF Receipt Generation
 
 ### Phase 3
@@ -311,5 +214,3 @@ The dashboard is implemented using a `DashboardPage` widget. The stats are calcu
 *   [ ] Multi-user
 *   [ ] Cloud Backup
 *   [ ] Export Reports
-
----

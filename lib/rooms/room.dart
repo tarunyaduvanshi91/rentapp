@@ -1,19 +1,20 @@
 import 'package:myapp/rooms/payment_status.dart';
-import 'package:myapp/tenants/tenant.dart';
 
 class Room {
   final String id;
-  final String name;
-  final String type;
-  final double rent;
-  final Tenant? tenant;
+  final String roomNumber;
+  final String floor;
+  final String tenantName;
+  final String rentStatus;
+  final double rentAmount;
 
   const Room({
     required this.id,
-    required this.name,
-    required this.type,
-    required this.rent,
-    this.tenant,
+    required this.roomNumber,
+    required this.floor,
+    required this.tenantName,
+    required this.rentStatus,
+    required this.rentAmount,
   });
 
   // This will be replaced with a more sophisticated
