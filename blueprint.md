@@ -12,18 +12,27 @@ A mobile app to **manage properties, rooms, tenants, rent collection, and receip
 *   **Room Management:** Add and view rooms within a property.
 *   **Tenant Management:** Add and view tenants.
 *   **Bill Generation:** Generate a bill for an occupied room with a detailed breakdown of charges.
-*   **Basic Navigation:** Bottom navigation bar to switch between Properties and Tenants.
+*   **Basic Navigation:** Bottom navigation bar to switch between Properties, Tenants, and Dashboard.
+*   **Dashboard:** Basic dashboard with stats on total properties, total rooms, available rooms, and occupied rooms.
+*   **State Management:** Implemented a `RoomProvider` to manage the list of rooms and share it across the app.
+*   **PDF Generation:** The app can now generate and save PDF receipts.
+*   **Search and Filter:** The `RoomListPage` now has a search bar to filter rooms by tenant name or room name.
+*   **Share Receipt:** The app can now share the generated PDF receipt via WhatsApp or other messaging apps.
 
 ### Features Implemented
 
 *   **Property List Page:** Displays a list of properties with their name and address.
-*   **Room List Page:** Displays a list of rooms for a selected property, including room name, type, rent, and tenant name.
+*   **Room List Page:** Displays a list of rooms for a selected property, including room name, type, rent, and tenant name. It also includes a search bar to filter rooms by tenant name or room name.
 *   **Take Rent Page:**
     *   Displays a list of rooms with their rent details.
     *   Calendar to switch between months.
-    *   Filter chips to filter rooms based on their payment status.
+    *   Filter chips to filter rooms based on their payment status (All, Paid Fully, Paid Partially, Not Paid).
     *   Expandable card to show detailed rent calculation when a new reading is entered.
     *   Bottom navigation bar to switch between Rooms, Stats, and Utility.
+*   **Receipt Generation:**
+    *   Generated receipt page with detailed bill breakdown.
+    *   Download receipt as a PDF.
+    *   Share receipt via WhatsApp or other messaging apps.
 
 ---
 
@@ -139,6 +148,10 @@ Shows **all rooms with rent status**:
 *   Paid Partially
 *   Not Paid
 
+### Search
+
+*   Search by room name or tenant name.
+
 ### Rent Calculation Includes
 
 *   Room Rent
@@ -197,6 +210,10 @@ Shows **all rooms with rent status**:
 *   Share via WhatsApp
 *   Print (optional)
 
+### Implementation
+
+The receipt is generated as a PDF using the `pdf` and `path_provider` packages. The `generatePdf` function in `lib/receipts/pdf_generator.dart` creates the PDF and saves it to the device's temporary directory. The `share_plus` package is used to share the generated PDF file.
+
 📌 **Anytime generate receipt for any month**
 
 ---
@@ -211,6 +228,10 @@ Shows **all rooms with rent status**:
 *   Occupied Rooms
 *   Total Rent Collected
 *   Pending Amount
+
+### Implementation
+
+The dashboard is implemented using a `DashboardPage` widget. The stats are calculated based on the list of rooms provided by the `RoomProvider`.
 
 ### Monthly Stats
 
@@ -258,7 +279,13 @@ Shows **all rooms with rent status**:
 
 ### PDF Generation
 
-*   In-app PDF generator
+*   `pdf`
+*   `path_provider`
+*   `share_plus`
+
+### State Management
+
+*   Provider
 
 ---
 
@@ -269,14 +296,15 @@ Shows **all rooms with rent status**:
 *   [x] Add Property
 *   [x] Add Room
 *   [x] Add Tenant
-*   [ ] Take Rent (In Progress)
-*   [ ] Generate Receipt
+*   [x] Take Rent
+*   [x] Generate Receipt
 
 ### Phase 2
 
-*   [ ] Dashboard
-*   [ ] Filters & Reports
-*   [ ] WhatsApp Receipt Sharing
+*   [x] Dashboard
+*   [x] Filters & Reports
+*   [x] WhatsApp Receipt Sharing
+*   [x] PDF Receipt Generation
 
 ### Phase 3
 

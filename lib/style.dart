@@ -17,3 +17,11 @@ InputDecoration kInputDecoration(String labelText) {
     ),
   );
 }
+
+final kElevatedButtonStyle = ElevatedButton.styleFrom(
+  foregroundColor: Colors.white,
+  backgroundColor: kPrimaryColor,
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+  textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+);

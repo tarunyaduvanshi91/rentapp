@@ -92,48 +92,24 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                 controller: _electricityRateController,
                 decoration: kInputDecoration('Electricity Rate (₹/unit)'),
                 keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter an electricity rate';
-                  }
-                  return null;
-                },
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _waterChargesController,
                 decoration: kInputDecoration('Water Charges (monthly)'),
                 keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter water charges';
-                  }
-                  return null;
-                },
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _wifiChargesController,
                 decoration: kInputDecoration('WiFi / Other Charges'),
                 keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter WiFi/other charges';
-                  }
-                  return null;
-                },
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _billGenerationDayController,
                 decoration: kInputDecoration('Bill Generation Day'),
                 keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter a bill generation day';
-                  }
-                  return null;
-                },
               ),
               const SizedBox(height: 32),
               ElevatedButton(
@@ -147,13 +123,13 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
                       mobileNumber: _mobileNumberController.text,
                       email: _emailController.text,
                       electricityRate:
-                          double.parse(_electricityRateController.text),
+                          double.tryParse(_electricityRateController.text) ?? 0.0,
                       waterCharges:
-                          double.parse(_waterChargesController.text),
+                          double.tryParse(_waterChargesController.text) ?? 0.0,
                       wifiCharges:
-                          double.parse(_wifiChargesController.text),
+                          double.tryParse(_wifiChargesController.text) ?? 0.0,
                       billGenerationDay:
-                          int.parse(_billGenerationDayController.text),
+                          int.tryParse(_billGenerationDayController.text) ?? 1,
                     );
                     widget.onAddProperty(newProperty);
                     Navigator.pop(context);
