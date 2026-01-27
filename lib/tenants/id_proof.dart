@@ -1,6 +1,12 @@
-enum IDProofType {
-  aadharCard,
+enum IdProofType {
+  aadhar,
+  pan,
   drivingLicense,
-  passport,
-  voterID,
+}
+
+class IdProof {
+  final IdProofType type;
+  final String value;
+
+  IdProof({required this.type, required this.value});
 }

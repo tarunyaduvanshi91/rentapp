@@ -1,216 +1,88 @@
-# 📱 Rent Collect App – Complete Plan
-
-## 🎯 App Purpose
-
-A mobile app to **manage properties, rooms, tenants, rent collection, and receipts**, with monthly billing and balance tracking.
-
----
-
-## 🎨 UI Analysis from Video
-
-Based on the provided video, the app has a **clean, card-based rent collection flow**.
-
-### Overall Design Language
-
-*   **Material-style UI**
-*   Light background
-*   Rounded cards
-*   Clear typography (similar to Poppins / Roboto)
-*   Color-coded payment status (Paid / Due / Partial)
-
----
-
-## 💻 Screen Layout from the Video
-
-### A. Home / Take Rent Screen (Main Focus)
-
-**Top Section**
-
-*   App title / Property name
-*   Month selector (← Jan 2026 →)
-*   Calendar-style month switch
-
-**Filter Section**
-
-*   Chips / Tabs:
-    *   `All`
-    *   `Paid`
-    *   `Partial`
-    *   `Not Paid`
-*   Active filter highlighted with accent color
-
-**Room / Tenant List (Scrollable)**
-Each item is shown as a **card**:
-
-**Card Contents**
-
-*   Room Name (e.g. Room 101)
-*   Tenant Name
-*   Monthly Rent
-*   Paid Amount
-*   Due Amount (highlighted in red if unpaid)
-*   Status badge:
-    *   ✅ Paid
-    *   ⚠️ Partial
-    *   ❌ Not Paid
-
-**Expandable Behavior**
-
-*   Tap card → expands
-*   Shows:
-    *   Rent calculation
-    *   Previous balance
-    *   Current payment input
-    *   Remaining balance
-
-### B. Rent Entry (Expandable Card)
-
-Inside expanded card:
-
-*   Previous Due
-*   Current Month Rent
-*   Total Payable
-*   Input field: “Enter Paid Amount”
-*   Auto-calculation:
-    *   Remaining balance
-*   Action buttons:
-    *   **Save Payment**
-    *   **Generate Receipt**
-
-### C. Bottom Navigation (Visible in video)
-
-Bottom Nav with icons:
-
-*   🏠 Rooms
-*   📊 Stats
-*   🧾 Utility / Receipts
-
----
-
-## ✨ Features Identified from the Video
-
-### Core Features
-
-✔ Month-wise rent tracking
-✔ Room-wise payment status
-✔ Partial payment support
-✔ Auto due calculation
-✔ Expandable rent detail view
-✔ Clean filter system
-
-### UX Features
-
-✔ Minimal taps to collect rent
-✔ Visual status indicators
-✔ Fast month switching
-✔ Card-based interaction
-
----
-
-## 🚀 Enhancements You Can Add (Strong Recommendations)
-
-### 🔹 1. Smart Dashboard (Upgrade)
-
-Add a top dashboard summary:
-
-*   Total Expected Rent
-*   Total Collected
-*   Total Due
-*   Collection % (progress bar)
-
-### 🔹 2. Tenant History Drawer
-
-Tap tenant name → open bottom sheet:
-
-*   Payment history
-*   Receipts list
-*   Outstanding balance trend
-
-### 🔹 3. Auto Reminder System
-
-*   WhatsApp reminder button on unpaid cards
-*   Scheduled monthly reminder
-*   Message template auto-filled
-
-### 🔹 4. Receipt Enhancements
-
-*   QR code on receipt
-*   Property logo
-*   Digital signature
-*   Watermark: “Paid / Unpaid”
-
-### 🔹 5. Advanced Filters
-
-Add:
-
-*   Overdue (>30 days)
-*   High due amount
-*   Recently paid
-
-### 🔹 6. Offline-first Mode
-
-*   Allow rent entry without internet
-*   Sync when online
-
----
-
-## 📋 Suggested Screen List (Final App Structure)
-
-1.  Splash Screen
-2.  Property List
-3.  Room List
-4.  **Take Rent (Main Screen – from video)**
-5.  Expanded Rent Detail
-6.  Receipt Preview
-7.  Receipt PDF
-8.  Stats & Reports
-9.  Tenant Profile
-10. Settings
-
----
-
-## 🛠️ Tech Stack
-
-### Mobile App
-
-*   **Android First**
-    *   Flutter
-
-### Backend
-
-*   Firebase
-
-### PDF Generation
-
-*   `pdf`
-*   `path_provider`
-*   `share_plus`
-
-### State Management
-
-*   Provider
-
----
-
-## 📈 Phase-wise Development Plan
-
-### Phase 1 (MVP)
-
-*   [x] Add Property
-*   [x] Add Room
-*   [x] Add Tenant
-*   [x] Take Rent
-*   [x] Generate Receipt
-
-### Phase 2
-
-*   [x] Dashboard
-*   [ ] Filters & Reports
-*   [ ] WhatsApp Receipt Sharing
-*   [x] PDF Receipt Generation
-
-### Phase 3
-
-*   [ ] Multi-user
-*   [ ] Cloud Backup
-*   [ ] Export Reports
+# RentGet Blueprint
+
+## Overview
+
+RentGet is a mobile application designed to simplify property and rent management. It allows users to manage their properties, rooms, and tenants, as well as track rent payments and expenses.
+
+## Features
+
+### Property and Room Management
+
+*   **Add, Edit, and View Properties:** Users can add their properties with details such as name, address, and an image.
+*   **Add, Edit, and View Rooms:** For each property, users can add and manage individual rooms, specifying the room name, type (e.g., Single, Double), rent amount, and electricity unit rate. The room details screen is being updated to include more fields.
+
+### Rent Calculation
+
+*   **Dynamic Rent Calculation:** The "Take Rent" feature allows users to enter the number of electricity units consumed. The total rent is then automatically calculated by adding the base rent and the electricity charges (units * rate).
+*   **Real-time Updates:** The rent receipt is updated in real-time as the user inputs the electricity units, providing immediate feedback.
+
+## Project Structure
+
+```
+lib/
+├── providers/
+│   └── room_provider.dart
+├── rooms/
+│   ├── room.dart
+│   ├── add_edit_room_page.dart
+│   └── room_list_page.dart
+├── rent/
+│   ├── take_rent_page.dart
+│   └── take_rent_room_list_page.dart
+├── property/
+│   ├── property.dart
+│   ├── property_listing_page.dart
+│   └── property_menu_page.dart
+├── tenants/
+│   └── tenant.dart
+├── stats/
+│   └── stats_page.dart
+├── utility/
+│   └── utility_page.dart
+├── home_page.dart
+└── main.dart
+```
+
+## UI and Styling
+
+*   **Theme:** The app uses a `deepPurple` primary color swatch with the `Lato` font from Google Fonts for a clean and modern look.
+*   **Components:** The UI is built with standard Material Design components, including `Card`, `ListTile`, `TextField`, and `ElevatedButton`.
+*   **Layout:** The app uses a bottom navigation bar for top-level navigation between properties, stats, and utilities.
+
+## Navigation
+
+1.  **Home Page:** The app opens to the `HomePage`, which displays a list of properties.
+2.  **Property Menu:** Tapping on a property navigates to the `PropertyMenuPage`, which provides options to "Take Rent," view "Rooms," and other actions.
+3.  **Take Rent:**
+    *   From the `PropertyMenuPage`, the user can tap "TAKE RENT" to go to the `TakeRentRoomListPage`.
+    *   This page lists all rooms in the selected property, and the user can search for a specific room.
+    *   Tapping on a room navigates to the `TakeRentPage`.
+4.  **Rooms:**
+    *   From the `PropertyMenuPage`, the user can tap "ROOMS" to go to the `RoomListPage`.
+    *   This page displays a list of all rooms, and the user can add a new room or edit an existing one.
+    *   Tapping "Add Room" or an existing room opens the `AddEditRoomPage`.
+
+## Current Task: Update "Edit Room" Screen
+
+**Plan:**
+
+1.  **Update `lib/rooms/room.dart`:** Add new fields to the `Room` class to store the additional details from the new "Edit Room" screen design.
+    *   `colorSeparator`
+    *   `roomType`
+    *   `roomRemarks`
+    *   `rentCalculationMethod`
+    *   `electricityType`
+    *   `meterNo`
+    *   `perUnitCost`
+    *   `meterReading`
+    *   `waterPlan`
+    *   `furnishingType`
+    *   `roomSize`
+    *   `floor`
+2.  **Update `lib/rooms/add_edit_room_page.dart`:** Redesign the UI of the page to match the provided screenshot. This will involve:
+    *   Using `ExpansionTile` or similar widgets for collapsible sections.
+    *   Adding `TextFormField`, `DropdownButtonFormField`, and `RadioListTile` widgets for the new fields.
+    *   Structuring the form with appropriate layouts (`Card`, `Column`, `Row`, `Padding`).
+3.  **Update `lib/rent/take_rent_page.dart`:** Modify the rent calculation logic.
+    *   The page will now use the `meterReading` stored in the `Room` object as the "last reading".
+    *   The user will input the "current reading" to calculate the units consumed.

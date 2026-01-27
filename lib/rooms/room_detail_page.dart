@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:myapp/rooms/room_list_page.dart';
+import 'package:myapp/rooms/room.dart';
 
 class RoomDetailPage extends StatelessWidget {
   final Room room;
@@ -12,32 +10,24 @@ class RoomDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(room.name, style: GoogleFonts.poppins(fontWeight: FontWeight.bold)),
+        title: Text(room.name),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Room Type: ${_getRoomTypeString(room.type)}', style: GoogleFonts.poppins(fontSize: 18)),
+            Text('Type: ${room.type}', style: const TextStyle(fontSize: 18)),
             const SizedBox(height: 10),
-            Text('Rent: ₹${room.rent.toStringAsFixed(0)} / month', style: GoogleFonts.poppins(fontSize: 18)),
+            Text('Rent: \$${room.rent}', style: const TextStyle(fontSize: 18)),
             const SizedBox(height: 10),
-            Text('Tenant: ${room.tenantName ?? 'Vacant'}', style: GoogleFonts.poppins(fontSize: 18)),
+            Text(
+              'Tenant: ${room.tenant?.name ?? 'Not Occupied'}',
+              style: const TextStyle(fontSize: 18),
+            ),
           ],
         ),
       ),
     );
-  }
-
-  String _getRoomTypeString(RoomType type) {
-    switch (type) {
-      case RoomType.Single:
-        return 'Single';
-      case RoomType.Double:
-        return 'Double';
-      case RoomType.Triple:
-        return 'Triple';
-    }
   }
 }

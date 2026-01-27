@@ -1,101 +1,57 @@
-
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 
 class StatsPage extends StatelessWidget {
   const StatsPage({super.key});
 
-  // Dummy data
-  final double _total = 24500;
-  final double _collected = 18000;
-  final double _due = 6500;
-
   @override
   Widget build(BuildContext context) {
-    final currencyFormat = NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0);
-
     return Scaffold(
       appBar: AppBar(
-        title: Text('Dashboard', style: GoogleFonts.poppins(fontWeight: FontWeight.bold)),
-        centerTitle: true,
+        title: const Text('Dashboard'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            _buildDashboardCard(currencyFormat),
-            const SizedBox(height: 24),
-            _buildActionCard(
-              title: 'Search Rooms',
-              icon: Icons.search,
-              onTap: () { /* Add search functionality */ },
-            ),
-            const SizedBox(height: 16),
-            _buildActionCard(
-              title: 'Add Room',
-              icon: Icons.add,
-              onTap: () { /* Add room functionality */ },
-            ),
+            _buildStatsCard('Total Rent', '+24,500', Colors.blue),
+            _buildStatsCard('Collected', '+16,000', Colors.green),
+            _buildStatsCard('Due Amount', '+6,500', Colors.red),
+            const Spacer(),
+            _buildCompletionRing(),
+            const Spacer(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDashboardCard(NumberFormat currencyFormat) {
+  Widget _buildStatsCard(String title, String amount, Color color) {
     return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _buildStatRow('Total', _total, currencyFormat, Colors.blue.shade800),
-            const Divider(height: 24),
-            _buildStatRow('Collected', _collected, currencyFormat, Colors.green.shade800),
-            const SizedBox(height: 12),
-            _buildStatRow('Due', _due, currencyFormat, Colors.red.shade800, isDue: true),
-          ],
-        ),
+      child: ListTile(
+        title: Text(title),
+        trailing: Text(amount, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 18)),
       ),
     );
   }
 
-  Widget _buildStatRow(String label, double amount, NumberFormat format, Color color, {bool isDue = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600)),
-        Text(
-          format.format(amount),
-          style: GoogleFonts.poppins(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: color,
+  Widget _buildCompletionRing() {
+    return const SizedBox(
+      width: 200,
+      height: 200,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          SizedBox(
+            width: 200,
+            height: 200,
+            child: CircularProgressIndicator(
+              value: 0.75,
+              strokeWidth: 10,
+              backgroundColor: Colors.grey,
+            ),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActionCard( {required String title, required IconData icon, required VoidCallback onTap}) {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(title, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600)),
-              const Icon(Icons.arrow_forward_ios, color: Colors.grey),
-            ],
-          ),
-        ),
+          Text('75%', style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
+        ],
       ),
     );
   }

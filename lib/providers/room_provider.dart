@@ -1,33 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/rooms/room.dart';
-import 'package:myapp/tenants/tenant.dart';
 
 class RoomProvider with ChangeNotifier {
-  final List<Room> _rooms = const [
-    Room(
-        id: '1',
-        name: 'R1',
-        type: '1 BHK',
-        rent: 4150,
-        tenant: Tenant(
-            id: '1',
-            name: 'ai, Ameesha, Mr. Balve',
-            mobileNumber: '1234567890')),
-    Room(
-        id: '2',
-        name: 'R2',
-        type: '1 BHK',
-        rent: 4495,
-        tenant: Tenant(
-            id: '2', name: 'Mr. Kulveer Singh', mobileNumber: '0987654321')),
-    Room(
-        id: '3',
-        name: 'R3',
-        type: '1 RK',
-        rent: 3862,
-        tenant:
-            Tenant(id: '3', name: '& Kanchan', mobileNumber: '1122334455')),
+  final List<Room> _rooms = [
+    Room(id: '1', name: 'Room 101', rent: 500, roomType: 'Single'),
+    Room(id: '2', name: 'Room 102', rent: 800, roomType: 'Double'),
   ];
 
   List<Room> get rooms => _rooms;
+
+  void addRoom(Room room) {
+    final newRoom = room.copyWith(id: DateTime.now().toString());
+    _rooms.add(newRoom);
+    notifyListeners();
+  }
+
+  void updateRoom(Room room) {
+    final index = _rooms.indexWhere((r) => r.id == room.id);
+    if (index != -1) {
+      _rooms[index] = room;
+      notifyListeners();
+    }
+  }
 }

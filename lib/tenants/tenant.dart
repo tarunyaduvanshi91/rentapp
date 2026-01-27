@@ -1,11 +1,17 @@
+import 'package:myapp/tenants/id_proof.dart';
+
 class Tenant {
   final String id;
   final String name;
-  final String mobileNumber;
+  final String phoneNumber;
+  final String email;
+  final List<IdProof> idProof;
 
-  const Tenant({
+  Tenant({
     required this.id,
     required this.name,
-    required this.mobileNumber,
+    required this.phoneNumber,
+    required this.email,
+    required this.idProof,
   });
 }

@@ -1,19 +1,17 @@
-class RentDetails {
-  final String id;
-  final String roomId;
-  final int month;
-  final int year;
-  final int oldReading;
-  final int? newReading;
-  final double paidAmount;
+import 'package:flutter/material.dart';
 
-  RentDetails({
-    required this.id,
-    required this.roomId,
-    required this.month,
-    required this.year,
-    required this.oldReading,
-    this.newReading,
-    required this.paidAmount,
-  });
+class RentDetails extends StatelessWidget {
+  const RentDetails({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Rent Details'),
+      ),
+      body: const Center(
+        child: Text('Rent Details Page'),
+      ),
+    );
+  }
 }
