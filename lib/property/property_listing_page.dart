@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/property/property.dart';
 import 'package:myapp/property/property_menu_page.dart';
+import 'package:myapp/property/add_property_page.dart'; // Import the new page
+import 'package:provider/provider.dart'; // Import provider
+import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvider
 
 class PropertyListingPage extends StatelessWidget {
   const PropertyListingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final List<Property> properties = [
-      Property(id: '1', name: 'Baagwaan Vihar', address: '44, baagwaan vihar', imageUrl: 'assets/images/shiv_residency.png'),
-      Property(id: '2', name: 'Kartarpura Phatak', address: '10/51 farr', imageUrl: 'assets/images/sunrise_apartments.png'),
-    ];
+    // Consume the properties list from PropertyProvider
+    final properties = Provider.of<PropertyProvider>(context).properties;
 
     return Scaffold(
       appBar: AppBar(
@@ -49,7 +50,12 @@ class PropertyListingPage extends StatelessWidget {
               ),
             ),
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AddPropertyPage()),
+                );
+              },
               icon: const Icon(Icons.add),
               label: const Text('Add Property'),
               style: ElevatedButton.styleFrom(

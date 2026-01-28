@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:myapp/home_page.dart';
+import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvider
 import 'package:myapp/providers/room_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -13,8 +14,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => RoomProvider(),
+    return MultiProvider( // Use MultiProvider for multiple providers
+      providers: [
+        ChangeNotifierProvider(create: (context) => RoomProvider()),
+        ChangeNotifierProvider(create: (context) => PropertyProvider()), // Add PropertyProvider
+      ],
       child: MaterialApp(
         title: 'RentGet',
         theme: ThemeData(
