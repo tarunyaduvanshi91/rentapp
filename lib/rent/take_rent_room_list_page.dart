@@ -40,7 +40,10 @@ class _TakeRentRoomListPageState extends State<TakeRentRoomListPage> {
   @override
   Widget build(BuildContext context) {
     final roomProvider = Provider.of<RoomProvider>(context);
-    final rooms = roomProvider.rooms.where((room) {
+    // Filter rooms by placeId first
+    final roomsForProperty = roomProvider.rooms.where((room) => room.placeId == widget.property.id).toList();
+
+    final rooms = roomsForProperty.where((room) {
       if (_searchQuery.isEmpty) {
         return true;
       }
@@ -141,7 +144,7 @@ class RoomCard extends StatelessWidget {
                     style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                    Text(
-                    room.roomType ?? '',
+                    'ID: ${room.id}', // Replaced room.roomType with room.id as a placeholder
                     style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
                   ),
                 ],

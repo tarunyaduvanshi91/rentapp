@@ -170,4 +170,16 @@ class DatabaseHelper {
       whereArgs: [id],
     );
   }
+
+  // Method to insert a room
+  Future<int> insertRoom(Map<String, dynamic> room) async {
+    final db = await database;
+    return await db.insert('ROOM_TABLE', room);
+  }
+
+  // Method to fetch all rooms
+  Future<List<Map<String, dynamic>>> getRooms() async {
+    final db = await database;
+    return await db.query('ROOM_TABLE');
+  }
 }

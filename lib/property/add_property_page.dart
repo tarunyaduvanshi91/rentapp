@@ -50,18 +50,12 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
       developer.log('Email ID: ${_emailIdController.text}', name: 'AddPropertyPage');
       developer.log('Website: ${_websiteController.text}', name: 'AddPropertyPage');
 
-      // Create a new Property object
+      // Create a new Property object with only id, name, address, and createdAt
       final newProperty = Property(
         id: DateTime.now().millisecondsSinceEpoch.toString(), // Simple unique ID
         name: _placeNameController.text,
         address: _addressController.text,
-        // You might want to add logic here to select a default image or allow user to choose
-        imageUrl: 'assets/images/house_icon.png', // Placeholder
-        rentMode: _selectedRentMode!, // Added rentMode
-        ownerName: _ownerNameController.text,
-        mobileNo: _mobileNoController.text,
-        emailId: _emailIdController.text,
-        website: _websiteController.text,
+        createdAt: DateTime.now().toIso8601String(), // Current timestamp as string
       );
 
       // Add the new property to the PropertyProvider

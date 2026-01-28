@@ -32,7 +32,7 @@ class PropertyListingPage extends StatelessWidget {
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
                     child: ListTile(
-                      leading: Image.asset(property.imageUrl, width: 50, height: 50, fit: BoxFit.cover),
+                      leading: const Icon(Icons.home, size: 50), // Changed from Image.asset(property.imageUrl)
                       title: Text(property.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                       subtitle: Text(property.address),
                       onTap: () {

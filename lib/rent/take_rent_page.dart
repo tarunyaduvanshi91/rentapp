@@ -12,24 +12,27 @@ class TakeRentPage extends StatefulWidget {
 
 class _TakeRentPageState extends State<TakeRentPage> {
   final _formKey = GlobalKey<FormState>();
-  late int _currentReading;
+  int _currentReading = 0; // Initialize to 0 or a reasonable default
   late double _totalRent;
-  late int _unitsConsumed;
-  late double _electricityCost;
+  int _unitsConsumed = 0;
+  double _electricityCost = 0.0;
 
   @override
   void initState() {
     super.initState();
-    _currentReading = widget.room.lastMeterReading ?? 0;
+    // Removed dependency on widget.room.lastMeterReading
+    _currentReading = 0; // Start with 0 as there's no last reading available from Room model
     _unitsConsumed = 0;
-    _electricityCost = 0;
+    _electricityCost = 0.0;
     _totalRent = widget.room.rent;
   }
 
   void _calculateTotalRent() {
     setState(() {
-      final lastReading = widget.room.lastMeterReading ?? 0;
-      final perUnitCost = widget.room.perUnitCost ?? 0.0;
+      // Temporarily set lastReading and perUnitCost to 0 to avoid errors
+      // as these fields are no longer in the Room model.
+      final int lastReading = 0; // No longer available from Room model
+      final double perUnitCost = 0.0; // No longer available from Room model
 
       if (_currentReading >= lastReading) {
         _unitsConsumed = _currentReading - lastReading;
@@ -38,7 +41,7 @@ class _TakeRentPageState extends State<TakeRentPage> {
       } else {
         // Handle case where current reading is less than last reading (e.g., meter reset)
         _unitsConsumed = 0;
-        _electricityCost = 0;
+        _electricityCost = 0.0;
         _totalRent = widget.room.rent;
       }
     });
@@ -71,14 +74,13 @@ class _TakeRentPageState extends State<TakeRentPage> {
                   keyboardType: TextInputType.number,
                   onChanged: (value) {
                     setState(() {
-                      _currentReading = int.tryParse(value) ?? (widget.room.lastMeterReading ?? 0);
+                      _currentReading = int.tryParse(value) ?? 0; // Changed default to 0
                       _calculateTotalRent();
                     });
                   },
                 ),
                 const SizedBox(height: 20),
-                _buildRentDetailRow('Last Meter Reading:', '${widget.room.lastMeterReading ?? 0}'),
-                const SizedBox(height: 8),
+                // Removed _buildRentDetailRow('Last Meter Reading:', ...)
                 _buildRentDetailRow('Current Meter Reading:', '$_currentReading'),
                 const SizedBox(height: 8),
                 _buildRentDetailRow('Units Consumed:', '$_unitsConsumed'),

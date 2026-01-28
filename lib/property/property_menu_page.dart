@@ -37,7 +37,7 @@ class PropertyMenuPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const RoomListPage(),
+                  builder: (context) => RoomListPage(placeId: property.id),
                 ),
               );
             }),
