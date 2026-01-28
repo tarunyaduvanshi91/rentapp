@@ -5,9 +5,17 @@ import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvi
 import 'package:myapp/providers/room_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/database/database_helper.dart'; // Import database_helper.dart
+import 'package:flutter/foundation.dart'; // For kIsWeb
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart'; // For databaseFactoryFfiWeb
+import 'package:sqflite_common_ffi/sqflite_ffi.dart'; // For sqfliteFfiInit
+import 'package:sqflite_common/sqflite_dev.dart'; // For databaseFactory (if not already imported)
 
 void main() async { // Make main function async
   WidgetsFlutterBinding.ensureInitialized(); // Ensure Flutter binding is initialized
+  if (kIsWeb) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfiWeb;
+  }
   await DatabaseHelper.instance.database; // Initialize the database
   runApp(const MyApp());
 }
