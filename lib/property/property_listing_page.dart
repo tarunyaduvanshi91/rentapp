@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/property/property.dart';
 import 'package:myapp/property/property_menu_page.dart';
 import 'package:myapp/property/add_property_page.dart'; // Import the new page
 import 'package:provider/provider.dart'; // Import provider

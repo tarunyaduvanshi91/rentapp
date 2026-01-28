@@ -4,8 +4,11 @@ import 'package:myapp/home_page.dart';
 import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvider
 import 'package:myapp/providers/room_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:myapp/database/database_helper.dart'; // Import database_helper.dart
 
-void main() {
+void main() async { // Make main function async
+  WidgetsFlutterBinding.ensureInitialized(); // Ensure Flutter binding is initialized
+  await DatabaseHelper.instance.database; // Initialize the database
   runApp(const MyApp());
 }
 
