@@ -16,7 +16,13 @@ void main() async { // Make main function async
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfiWeb;
   }
-  await DatabaseHelper.instance.database; // Initialize the database
+  try {
+    await DatabaseHelper.instance.database; // Initialize the database
+  } catch (e, s) {
+    print('Database initialization error: $e');
+    print('Stack trace: $s');
+    // You might want to show an error dialog or a loading error screen here
+  }
   runApp(const MyApp());
 }
 
