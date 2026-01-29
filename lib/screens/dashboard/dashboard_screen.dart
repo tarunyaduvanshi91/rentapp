@@ -1,3 +1,11 @@
+// ----------------------------------------------------------------------------
+// --- THIS FILE IS LOCKED. DO NOT MODIFY. --- 
+// ----------------------------------------------------------------------------
+// 
+// This file contains the approved UI for the dashboard screen. To make changes,
+// please create a new file and update the navigation in main.dart.
+//
+// ----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

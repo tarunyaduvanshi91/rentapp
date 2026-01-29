@@ -1,26 +1,30 @@
-# RentGet Blueprint
+# Project Blueprint
 
 ## Overview
 
-RentGet is a comprehensive property management application designed to simplify the complexities of managing rental properties. It provides a centralized platform for property owners and managers to track properties, tenants, rents, utilities, bills, and expenses. The app also offers insightful reports to monitor the financial health of the property portfolio.
+This document outlines the design, features, and implementation details of the RentGet application.
+
+## Style and Design
+
+The application follows a modern, visually appealing design with a purple-based color scheme. The typography is based on the `google_fonts` package, using the Lato font.
+
+### Dashboard Screen
+
+*   **Layout:** A two-part layout with a gradient background (deep purple to purple accent).
+*   **Header:** Displays the app title, a backup icon, the app name stylized as ".. RentGet ..", and the last backup time.
+*   **Property List:** A list of properties displayed as cards. Each card shows the property name, address, an icon, and a completion percentage.
+*   **Navigation:** A bottom navigation bar with icons for "Places", "Dashboard", and "Tasks".
+*   **Interactivity:** A floating action button for adding new items.
+
+### Property Menu Screen
+
+*   **Layout:** A grid-based menu of options for a selected property.
+*   **Header:** Displays the property name and address.
+*   **Menu Items:** Each menu item is a card with an icon and a title (e.g., "TAKE RENT", "ROOMS").
 
 ## Features
 
-- **Properties:** Add, view, and manage property details.
-- **Tenants:** Maintain a database of tenants and their contact information.
-- **Rents:** Track rent payments and due dates.
-- **Utilities:** Record and monitor utility expenses.
-- **Bills:** Manage and pay bills associated with properties.
-- **Expenses:** Keep a record of all property-related expenses.
-- **Reports:** Generate financial reports to analyze income and expenses.
-- **Settings:** Customize app settings and preferences.
-
-## Project Structure
-
-- `lib/`
-  - `main.dart`: The main entry point of the application.
-  - `home_page.dart`: The home screen with a grid of feature cards.
-  - `models/`: Contains the data models for the app (e.g., `property.dart`, `tenant.dart`).
-  - `providers/`: Manages the state of the application using the Provider package.
-  - `screens/`: Contains the UI for each feature.
-
+*   **Dashboard:** Provides an at-a-glance view of properties.
+*   **Property Management:** Allows users to manage properties, rooms, tenants, and rents.
+*   **Billing and Expenses:** Tracks bills and expenses associated with properties.
+*   **Reporting:** Generates reports on various aspects of property management.
