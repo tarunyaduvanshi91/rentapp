@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:myapp/home_page.dart';
 import 'package:myapp/providers/bill_provider.dart';
 import 'package:myapp/providers/expense_provider.dart';
 import 'package:myapp/providers/property_provider.dart';
@@ -8,6 +7,7 @@ import 'package:myapp/providers/rent_provider.dart';
 import 'package:myapp/providers/room_provider.dart';
 import 'package:myapp/providers/tenant_provider.dart';
 import 'package:myapp/providers/utility_provider.dart';
+import 'package:myapp/screens/dashboard/dashboard_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
           ),
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: const HomePage(),
+        home: const DashboardScreen(),
       ),
     );
   }

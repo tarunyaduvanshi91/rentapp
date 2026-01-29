@@ -8,8 +8,8 @@ import 'package:myapp/screens/settings/settings_page.dart';
 import 'package:myapp/screens/tenants/tenants_page.dart';
 import 'package:myapp/screens/utilities/utilities_page.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class LegacyHomePage extends StatelessWidget {
+  const LegacyHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
