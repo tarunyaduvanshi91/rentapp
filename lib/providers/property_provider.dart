@@ -7,18 +7,22 @@ class PropertyProvider with ChangeNotifier {
   List<Property> _properties = [];
   List<Property> get properties => _properties;
 
+  bool _isLoading = true;
+  bool get isLoading => _isLoading;
+
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   PropertyProvider() {
-    _loadProperties();
+    loadProperties();
   }
 
-  Future<void> _loadProperties() async {
+  Future<void> loadProperties() async {
     final db = await _databaseHelper.database;
     final List<Map<String, dynamic>> maps = await db.query('PLACE_TABLE');
     _properties = List.generate(maps.length, (i) {
       return Property.fromMap(maps[i]);
     });
+    _isLoading = false;
     notifyListeners();
   }
 
@@ -29,7 +33,7 @@ class PropertyProvider with ChangeNotifier {
       property.toMap(),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
-    _loadProperties();
+    loadProperties();
   }
 
   Future<void> updateProperty(Property property) async {
@@ -40,7 +44,7 @@ class PropertyProvider with ChangeNotifier {
       where: 'PLACE_NAME = ?',
       whereArgs: [property.placeName],
     );
-    _loadProperties();
+    loadProperties();
   }
 
   Future<void> deleteProperty(String placeName) async {
@@ -50,6 +54,6 @@ class PropertyProvider with ChangeNotifier {
       where: 'PLACE_NAME = ?',
       whereArgs: [placeName],
     );
-    _loadProperties();
+    loadProperties();
   }
 }

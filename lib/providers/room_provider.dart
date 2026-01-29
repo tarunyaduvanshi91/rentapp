@@ -7,6 +7,9 @@ class RoomProvider with ChangeNotifier {
   List<Room> _rooms = [];
   List<Room> get rooms => _rooms;
 
+  bool _isLoading = true;
+  bool get isLoading => _isLoading;
+
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   RoomProvider() {
@@ -19,6 +22,7 @@ class RoomProvider with ChangeNotifier {
     _rooms = List.generate(maps.length, (i) {
       return Room.fromMap(maps[i]);
     });
+    _isLoading = false;
     notifyListeners();
   }
 

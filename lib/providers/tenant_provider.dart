@@ -7,6 +7,9 @@ class TenantProvider with ChangeNotifier {
   List<Tenant> _tenants = [];
   List<Tenant> get tenants => _tenants;
 
+  bool _isLoading = true;
+  bool get isLoading => _isLoading;
+
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   TenantProvider() {
@@ -19,6 +22,7 @@ class TenantProvider with ChangeNotifier {
     _tenants = List.generate(maps.length, (i) {
       return Tenant.fromMap(maps[i]);
     });
+    _isLoading = false;
     notifyListeners();
   }
 

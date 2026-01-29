@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1090331790009",
+    "project_id": "rent-app-39605509-74b0d",
+    "storage_bucket": "rent-app-39605509-74b0d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1090331790009:android:423ed44e2dda1422856968",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDucF3fmIwKYa3zivKk_1bjIP5Hp7Csln0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

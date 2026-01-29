@@ -7,6 +7,9 @@ class UtilityProvider with ChangeNotifier {
   List<Utility> _utilities = [];
   List<Utility> get utilities => _utilities;
 
+  bool _isLoading = true;
+  bool get isLoading => _isLoading;
+
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   UtilityProvider() {
@@ -19,6 +22,7 @@ class UtilityProvider with ChangeNotifier {
     _utilities = List.generate(maps.length, (i) {
       return Utility.fromMap(maps[i]);
     });
+    _isLoading = false;
     notifyListeners();
   }
 

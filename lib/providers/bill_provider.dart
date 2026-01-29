@@ -7,6 +7,9 @@ class BillProvider with ChangeNotifier {
   List<Bill> _bills = [];
   List<Bill> get bills => _bills;
 
+  bool _isLoading = true;
+  bool get isLoading => _isLoading;
+
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   BillProvider() {
@@ -19,6 +22,7 @@ class BillProvider with ChangeNotifier {
     _bills = List.generate(maps.length, (i) {
       return Bill.fromMap(maps[i]);
     });
+    _isLoading = false;
     notifyListeners();
   }
 
