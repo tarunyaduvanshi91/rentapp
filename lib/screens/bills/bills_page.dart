@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:myapp/providers/bill_provider.dart';
 import 'package:myapp/screens/bills/add_bill_page.dart';
 import 'package:provider/provider.dart';
-import 'package:myapp/models/bill.dart';
 
 class BillsPage extends StatelessWidget {
   const BillsPage({super.key});

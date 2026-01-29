@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:myapp/providers/tenant_provider.dart';
 import 'package:myapp/screens/tenants/add_tenant_page.dart';
 import 'package:provider/provider.dart';
-import 'package:myapp/models/tenant.dart';
 
 class TenantsPage extends StatelessWidget {
   const TenantsPage({super.key});

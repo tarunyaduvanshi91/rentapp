@@ -3,7 +3,7 @@ import 'package:myapp/property/property_menu_page.dart';
 import 'package:myapp/property/add_property_page.dart'; // Import the new page
 import 'package:provider/provider.dart'; // Import provider
 import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvider
-import 'package:myapp/models/property.dart'; // Import correct Property model
+// Import correct Property model
 
 class PropertyListingPage extends StatelessWidget {
   const PropertyListingPage({super.key});

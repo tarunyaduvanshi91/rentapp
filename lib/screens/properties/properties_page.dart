@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:myapp/providers/property_provider.dart';
 import 'package:myapp/screens/properties/add_property_page.dart';
 import 'package:provider/provider.dart';
-import 'package:myapp/models/property.dart';
 
 class PropertiesPage extends StatelessWidget {
   const PropertiesPage({super.key});

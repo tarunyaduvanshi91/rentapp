@@ -8,7 +8,6 @@
 // ----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:myapp/screens/property/property_menu_screen.dart';
 
@@ -63,7 +62,6 @@ class DashboardScreen extends StatelessWidget {
                     'Baagwaan Vihar',
                     '44, baagwaan vihar',
                     '100%',
-                    'https://www.svgrepo.com/show/512348/home-alt-2.svg',
                   ),
                   const SizedBox(height: 16),
                   _buildPropertyCard(
@@ -71,7 +69,6 @@ class DashboardScreen extends StatelessWidget {
                     'Kartarpura Phatak',
                     '10-A, Vijay nagar',
                     '100%',
-                    'https://www.svgrepo.com/show/512348/home-alt-2.svg',
                   ),
                 ],
               ),
@@ -110,7 +107,6 @@ class DashboardScreen extends StatelessWidget {
     String title,
     String subtitle,
     String percentage,
-    String iconUrl,
   ) {
     return GestureDetector(
       onTap: () {
@@ -128,10 +124,10 @@ class DashboardScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
-              SvgPicture.network(
-                iconUrl,
-                width: 50,
-                height: 50,
+              const Icon(
+                Icons.home,
+                size: 50,
+                color: Colors.deepPurple,
               ),
               const SizedBox(width: 16),
               Expanded(
