@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/rooms/room.dart';
+import 'package:myapp/models/room.dart'; // Corrected import
 
 class TakeRentPage extends StatefulWidget {
   final Room room;
@@ -12,37 +12,38 @@ class TakeRentPage extends StatefulWidget {
 
 class _TakeRentPageState extends State<TakeRentPage> {
   final _formKey = GlobalKey<FormState>();
-  int _currentReading = 0; // Initialize to 0 or a reasonable default
+  int _currentReading = 0;
   late double _totalRent;
   int _unitsConsumed = 0;
   double _electricityCost = 0.0;
+  int _lastReading = 0; // To store the last reading from the room model
 
   @override
   void initState() {
     super.initState();
-    // Removed dependency on widget.room.lastMeterReading
-    _currentReading = 0; // Start with 0 as there's no last reading available from Room model
+    // Use the fields from the correct Room model
+    _lastReading = widget.room.reading ?? 0;
+    _currentReading = _lastReading; // Initialize current reading with the last reading
     _unitsConsumed = 0;
     _electricityCost = 0.0;
-    _totalRent = widget.room.rent;
+    _totalRent = (widget.room.roomRent ?? 0).toDouble();
+    _calculateTotalRent(); // Initial calculation
   }
 
   void _calculateTotalRent() {
     setState(() {
-      // Temporarily set lastReading and perUnitCost to 0 to avoid errors
-      // as these fields are no longer in the Room model.
-      final int lastReading = 0; // No longer available from Room model
-      final double perUnitCost = 0.0; // No longer available from Room model
+      // Use the fields from the correct Room model, with null checks
+      final double perUnitCost = (widget.room.perUnitCostOfSingleRoom ?? 0).toDouble();
 
-      if (_currentReading >= lastReading) {
-        _unitsConsumed = _currentReading - lastReading;
+      if (_currentReading >= _lastReading) {
+        _unitsConsumed = _currentReading - _lastReading;
         _electricityCost = _unitsConsumed * perUnitCost;
-        _totalRent = widget.room.rent + _electricityCost;
+        _totalRent = (widget.room.roomRent ?? 0).toDouble() + _electricityCost;
       } else {
         // Handle case where current reading is less than last reading (e.g., meter reset)
         _unitsConsumed = 0;
         _electricityCost = 0.0;
-        _totalRent = widget.room.rent;
+        _totalRent = (widget.room.roomRent ?? 0).toDouble();
       }
     });
   }
@@ -61,11 +62,14 @@ class _TakeRentPageState extends State<TakeRentPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Room: ${widget.room.name}', style: Theme.of(context).textTheme.titleLarge),
+                // Use correct field for room name
+                Text('Room: ${widget.room.roomNo ?? 'N/A'}', style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 8),
-                Text('Base Rent: ₹${widget.room.rent}', style: Theme.of(context).textTheme.titleMedium),
+                // Use correct field for rent
+                Text('Base Rent: ₹${widget.room.roomRent ?? 0}', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 20),
                 TextFormField(
+                  // Initialize with the last reading from the room
                   initialValue: _currentReading.toString(),
                   decoration: const InputDecoration(
                     labelText: 'Current Meter Reading',
@@ -73,17 +77,20 @@ class _TakeRentPageState extends State<TakeRentPage> {
                   ),
                   keyboardType: TextInputType.number,
                   onChanged: (value) {
-                    setState(() {
-                      _currentReading = int.tryParse(value) ?? 0; // Changed default to 0
-                      _calculateTotalRent();
-                    });
+                    // No need for setState here as it's called in _calculateTotalRent
+                    _currentReading = int.tryParse(value) ?? _lastReading;
+                    _calculateTotalRent();
                   },
                 ),
                 const SizedBox(height: 20),
-                // Removed _buildRentDetailRow('Last Meter Reading:', ...)
+                // Display the last meter reading from the room
+                _buildRentDetailRow('Last Meter Reading:', '$_lastReading'),
                 _buildRentDetailRow('Current Meter Reading:', '$_currentReading'),
                 const SizedBox(height: 8),
                 _buildRentDetailRow('Units Consumed:', '$_unitsConsumed'),
+                const SizedBox(height: 8),
+                // Use correct field for per unit cost
+                _buildRentDetailRow('Per Unit Cost:', '₹${(widget.room.perUnitCostOfSingleRoom ?? 0).toStringAsFixed(2)}'),
                 const SizedBox(height: 8),
                 _buildRentDetailRow('Electricity Cost:', '₹${_electricityCost.toStringAsFixed(2)}'),
                 const SizedBox(height: 20),
@@ -136,7 +143,8 @@ class _TakeRentPageState extends State<TakeRentPage> {
       ),
       onPressed: () {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Rent of ₹$_totalRent for ${widget.room.name} collected!')),
+          // Use correct field for room name
+          SnackBar(content: Text('Rent of ₹$_totalRent for ${widget.room.roomNo ?? 'N/A'} collected!')),
         );
         Navigator.pop(context);
       },

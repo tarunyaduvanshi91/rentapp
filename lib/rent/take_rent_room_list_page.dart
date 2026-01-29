@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:myapp/property/property.dart';
+import 'package:myapp/models/room.dart';
 import 'package:myapp/providers/room_provider.dart';
 import 'package:myapp/rent/take_rent_page.dart';
-import 'package:myapp/rooms/room.dart';
 import 'package:provider/provider.dart';
 
-enum RoomStatus { occupied, vacant, paidFully }
-enum RoomType { single, double, triple }
-
 class TakeRentRoomListPage extends StatefulWidget {
-  final Property property;
-  const TakeRentRoomListPage({super.key, required this.property});
+  const TakeRentRoomListPage({super.key});
 
   @override
   State<TakeRentRoomListPage> createState() => _TakeRentRoomListPageState();
@@ -40,14 +35,11 @@ class _TakeRentRoomListPageState extends State<TakeRentRoomListPage> {
   @override
   Widget build(BuildContext context) {
     final roomProvider = Provider.of<RoomProvider>(context);
-    // Filter rooms by placeId first
-    final roomsForProperty = roomProvider.rooms.where((room) => room.placeId == widget.property.id).toList();
-
-    final rooms = roomsForProperty.where((room) {
+    final rooms = roomProvider.rooms.where((room) {
       if (_searchQuery.isEmpty) {
         return true;
       }
-      final roomMatch = room.name.toLowerCase().contains(_searchQuery);
+      final roomMatch = room.roomNo?.toLowerCase().contains(_searchQuery) ?? false;
       return roomMatch;
     }).toList();
 
@@ -140,17 +132,17 @@ class RoomCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    room.name,
+                    room.roomNo ?? '',
                     style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                    Text(
-                    'ID: ${room.id}', // Replaced room.roomType with room.id as a placeholder
+                    'ID: ${room.roomId}',
                     style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
                   ),
                 ],
               ),
                Text(
-                '₹${room.rent}',
+                '₹${room.roomRent}',
                 style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green),
               ),
             ],

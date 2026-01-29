@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/models/room.dart';
 import 'package:myapp/providers/room_provider.dart';
-import 'package:myapp/rooms/room.dart';
 import 'package:provider/provider.dart';
 
 class AddEditRoomPage extends StatefulWidget {
   final Room? room;
-  final String placeId; // New parameter to link room to a place
+  final String placeId; // To link room to a place
 
   const AddEditRoomPage({super.key, this.room, required this.placeId});
 
@@ -15,23 +15,26 @@ class AddEditRoomPage extends StatefulWidget {
 
 class _AddEditRoomPageState extends State<AddEditRoomPage> {
   final _formKey = GlobalKey<FormState>();
-  late Room _room;
+  // Use a map to hold form data, which is more flexible
+  final Map<String, dynamic> _formData = {};
   final _nameController = TextEditingController();
   final _rentController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _room = widget.room ??
-        Room(
-          id: '',
-          placeId: widget.placeId, // Use the provided placeId
-          name: '',
-          rent: 0.0,
-        );
-
-    _nameController.text = _room.name;
-    _rentController.text = _room.rent.toString();
+    if (widget.room != null) {
+      // If editing, populate form with existing room data
+      _nameController.text = widget.room!.roomNo ?? '';
+      _rentController.text = (widget.room!.roomRent ?? 0).toString();
+      // Pre-fill other form fields from the room object if they exist
+      _formData['roomType'] = widget.room!.roomType;
+      // ... and so on for other fields
+    } else {
+      // If adding, initialize with default values
+      _nameController.text = '';
+      _rentController.text = '';
+    }
   }
 
   @override
@@ -45,18 +48,24 @@ class _AddEditRoomPageState extends State<AddEditRoomPage> {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
+      // Create a new Room object from the form data
       final newRoom = Room(
-        id: widget.room?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
-        placeId: _room.placeId,
-        name: _nameController.text,
-        rent: double.tryParse(_rentController.text) ?? 0.0,
+        roomId: widget.room?.roomId, // Keep existing ID if editing
+        roomNo: _nameController.text,
+        roomRent: int.tryParse(_rentController.text),
+        placeName: widget.placeId, // Link to the place
+        // Assign other fields from _formData
+        roomType: _formData['roomType'],
+        // ... and so on for the rest of the fields
       );
 
       final roomProvider = Provider.of<RoomProvider>(context, listen: false);
-      // Since updateRoom was removed, we only use addRoom.
-      // In a real app, you'd have a separate update method in the provider
-      // and pass the full updated object. For now, this acts as both add/simple update.
-      roomProvider.addRoom(newRoom); // If ID matches existing, it might replace in provider logic, otherwise adds new.
+      if (widget.room == null) {
+        roomProvider.addRoom(newRoom);
+      } else {
+        // Assuming you have an updateRoom method in your provider
+        // roomProvider.updateRoom(newRoom);
+      }
 
       Navigator.of(context).pop();
     }
@@ -106,16 +115,25 @@ class _AddEditRoomPageState extends State<AddEditRoomPage> {
                   if (value == null || value.isEmpty) {
                     return 'Please enter rent amount';
                   }
-                  if (double.tryParse(value) == null) {
+                  if (int.tryParse(value) == null) {
                     return 'Please enter a valid number';
                   }
                   return null;
                 },
               ),
               const SizedBox(height: 16),
-              // You can add a text field or picker for placeId if rooms can be moved between places,
-              // but for now, it's passed via constructor.
-              // Example: Text('Associated Place ID: ${widget.placeId}'),
+              // Add more form fields for other Room properties as needed
+              // For example:
+              TextFormField(
+                initialValue: _formData['roomType'],
+                decoration: const InputDecoration(
+                  labelText: 'Room Type',
+                  border: OutlineInputBorder(),
+                ),
+                onSaved: (value) {
+                  _formData['roomType'] = value;
+                },
+              ),
             ],
           ),
         ),

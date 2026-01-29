@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/property/property.dart';
+import 'package:myapp/models/property.dart';
 import 'package:myapp/rent/take_rent_room_list_page.dart';
 import 'package:myapp/rooms/room_list_page.dart';
 
@@ -12,7 +12,7 @@ class PropertyMenuPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(property.name),
+        title: Text(property.placeName ?? ''),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -29,7 +29,7 @@ class PropertyMenuPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => TakeRentRoomListPage(property: property),
+                  builder: (context) => const TakeRentRoomListPage(),
                 ),
               );
             }),
@@ -37,7 +37,7 @@ class PropertyMenuPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => RoomListPage(placeId: property.id),
+                  builder: (context) => RoomListPage(placeId: property.placeTimestamp!),
                 ),
               );
             }),

@@ -46,6 +46,7 @@ dependencies:
   sqflite_common_ffi: ^2.3.7+1
   sqflite_common_ffi_web: ^1.0.2
   build_web_compilers: ^4.4.8
+  path: ^1.9.1
 
 dev_dependencies:
   flutter_test:

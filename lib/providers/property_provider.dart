@@ -1,25 +1,55 @@
-// lib/providers/property_provider.dart
 import 'package:flutter/material.dart';
-import 'package:myapp/property/property.dart'; // Make sure this import path is correct
-import 'package:myapp/database/database_helper.dart'; // Import DatabaseHelper
+import 'package:myapp/data/database_helper.dart';
+import 'package:myapp/models/property.dart';
+import 'package:sqflite/sqflite.dart';
 
-class PropertyProvider extends ChangeNotifier {
+class PropertyProvider with ChangeNotifier {
   List<Property> _properties = [];
+  List<Property> get properties => _properties;
+
+  final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   PropertyProvider() {
     _loadProperties();
   }
 
-  List<Property> get properties => _properties;
-
   Future<void> _loadProperties() async {
-    final List<Map<String, dynamic>> placeMaps = await DatabaseHelper.instance.getPlaces();
-    _properties = placeMaps.map((map) => Property.fromDatabaseMap(map)).toList();
+    final db = await _databaseHelper.database;
+    final List<Map<String, dynamic>> maps = await db.query('PLACE_TABLE');
+    _properties = List.generate(maps.length, (i) {
+      return Property.fromMap(maps[i]);
+    });
     notifyListeners();
   }
 
   Future<void> addProperty(Property property) async {
-    await DatabaseHelper.instance.insertPlace(property.toDatabaseMap());
-    await _loadProperties(); // Refresh the list after adding
+    final db = await _databaseHelper.database;
+    await db.insert(
+      'PLACE_TABLE',
+      property.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+    _loadProperties();
+  }
+
+  Future<void> updateProperty(Property property) async {
+    final db = await _databaseHelper.database;
+    await db.update(
+      'PLACE_TABLE',
+      property.toMap(),
+      where: 'PLACE_NAME = ?',
+      whereArgs: [property.placeName],
+    );
+    _loadProperties();
+  }
+
+  Future<void> deleteProperty(String placeName) async {
+    final db = await _databaseHelper.database;
+    await db.delete(
+      'PLACE_TABLE',
+      where: 'PLACE_NAME = ?',
+      whereArgs: [placeName],
+    );
+    _loadProperties();
   }
 }

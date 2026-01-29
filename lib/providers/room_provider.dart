@@ -1,35 +1,55 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/rooms/room.dart';
-import 'package:myapp/database/database_helper.dart'; // Import database_helper.dart
+import 'package:myapp/data/database_helper.dart';
+import 'package:myapp/models/room.dart';
+import 'package:sqflite/sqflite.dart';
 
 class RoomProvider with ChangeNotifier {
-  List<Room> _rooms = []; // Initialize as an empty list
-
-  RoomProvider() {
-    _loadRooms(); // Load rooms when the provider is created
-  }
-
+  List<Room> _rooms = [];
   List<Room> get rooms => _rooms;
 
+  final DatabaseHelper _databaseHelper = DatabaseHelper();
+
+  RoomProvider() {
+    _loadRooms();
+  }
+
   Future<void> _loadRooms() async {
-    final db = DatabaseHelper.instance;
-    final roomMaps = await db.getRooms(); // Fetch rooms from the database
-    _rooms = roomMaps.map((map) => Room.fromDatabaseMap(map)).toList();
+    final db = await _databaseHelper.database;
+    final List<Map<String, dynamic>> maps = await db.query('ROOM_TABLE');
+    _rooms = List.generate(maps.length, (i) {
+      return Room.fromMap(maps[i]);
+    });
     notifyListeners();
   }
 
   Future<void> addRoom(Room room) async {
-    final db = DatabaseHelper.instance;
-    await db.insertRoom(room.toDatabaseMap()); // Insert room into the database
-    await _loadRooms(); // Reload rooms after adding
+    final db = await _databaseHelper.database;
+    await db.insert(
+      'ROOM_TABLE',
+      room.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+    _loadRooms();
   }
 
-  // Remove the updateRoom method for now as it's not directly integrated with DB yet
-  // void updateRoom(Room room) {
-  //   final index = _rooms.indexWhere((r) => r.id == room.id);
-  //   if (index != -1) {
-  //     _rooms[index] = room;
-  //     notifyListeners();
-  //   }
-  // }
+  Future<void> updateRoom(Room room) async {
+    final db = await _databaseHelper.database;
+    await db.update(
+      'ROOM_TABLE',
+      room.toMap(),
+      where: 'ROOM_ID = ?',
+      whereArgs: [room.roomId],
+    );
+    _loadRooms();
+  }
+
+  Future<void> deleteRoom(int roomId) async {
+    final db = await _databaseHelper.database;
+    await db.delete(
+      'ROOM_TABLE',
+      where: 'ROOM_ID = ?',
+      whereArgs: [roomId],
+    );
+    _loadRooms();
+  }
 }

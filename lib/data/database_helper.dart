@@ -1,0 +1,235 @@
+
+import 'dart:async';
+
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+
+class DatabaseHelper {
+  static final DatabaseHelper _instance = DatabaseHelper._internal();
+  factory DatabaseHelper() => _instance;
+  DatabaseHelper._internal();
+
+  static Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+
+  Future<Database> _initDatabase() async {
+    final dbPath = await getDatabasesPath();
+    final path = join(dbPath, 'rent_management.db');
+
+    return await openDatabase(
+      path,
+      version: 1,
+      onCreate: _onCreate,
+    );
+  }
+
+  Future<void> _onCreate(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE PLACE_TABLE(
+        PLACE_NAME TEXT PRIMARY KEY,
+        PLACE_ADDRESS TEXT,
+        PLACE_OWNER TEXT,
+        PLACE_MOBILE_NO TEXT,
+        PLACE_EMAIL_ID TEXT,
+        PLACE_WEBSITE TEXT,
+        PLACE_PAYMENT_BANK_DETAILS TEXT,
+        PLACE_PAYMENT_PAYTM_DETAILS TEXT,
+        PLACE_PAYMENT_UPI_DETAILS TEXT,
+        PLACE_PAYMENT_QRCODE_DETAILS TEXT,
+        PER_UNIT_COST INTEGER,
+        PLACE_EXTRA TEXT,
+        PLACE_LOGO INTEGER,
+        PLACE_IMAGE_LOGO TEXT,
+        PLACE_METER_DATA TEXT,
+        PLACE_DOC_TEMPLATE TEXT,
+        PLACE_DIGITAL_SIGNATURE TEXT,
+        RENT_REMINDER TEXT,
+        PLACE_TIMESTAMP DATETIME DEFAULT (datetime('now','localtime')),
+        PLACE_TOTAL_NO_OF_FLOORS TEXT,
+        PLACE_AGE TEXT,
+        PLACE_IMAGES_AND_DOCUMENTS TEXT,
+        PLACE_AMENITIES TEXT,
+        PLACE_TERMS_AND_CONDITIONS TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE ROOM_TABLE(
+        ROOM_ID INTEGER PRIMARY KEY,
+        ROOM_NO TEXT NOT NULL,
+        ROOM_TYPE TEXT,
+        ROOM_RENT INTEGER,
+        ROOM_TIMESTAMP DATETIME DEFAULT (datetime('now','localtime')),
+        PLACE_NAME TEXT NOT NULL,
+        COLOR_PALETTE TEXT,
+        READING INTEGER,
+        WATER_PLAN TEXT,
+        ELECTRICITY_TYPE TEXT,
+        ELECTRICITY_PAYMENT_MODE TEXT,
+        ELECTRICITY_METER_NUM TEXT,
+        PER_UNIT_COST_OF_SINGLE_ROOM INTEGER,
+        ROOM_EXTRA TEXT,
+        TENANT_LIST TEXT,
+        ROOM_TENANT_MODE TEXT DEFAULT 'SINGLE',
+        RENT_CALCULATION_MODE TEXT,
+        ROOM_FACILITIES TEXT,
+        ROOM_FLOOR TEXT,
+        ROOM_SIZE TEXT,
+        ROOM_PHOTOS TEXT,
+        ROOM_FURNISHING_TYPE TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE TENANT_TABLE(
+        TENANT_ID INTEGER PRIMARY KEY,
+        ROOM_NO TEXT NOT NULL,
+        PLACE_NAME TEXT NOT NULL,
+        TENANT_TIMESTAMP DATETIME,
+        BALANCE INTEGER,
+        NAME TEXT NOT NULL,
+        ADDRESS TEXT,
+        ADVANCE INTEGER,
+        MOBILE_NO TEXT,
+        TENANT_EXTRA TEXT,
+        NO_OF_PEOPLE INTEGER,
+        PROFILE_PIC_LOC TEXT,
+        ID_PROFF_PIC_LOC TEXT,
+        TENANT_EXTRA_SERVICE TEXT,
+        REMARKS_ROOM TEXT,
+        MOVE_IN_DATE TEXT,
+        MOVE_OUT_DATE TEXT,
+        DEPOSIT_PAID_DATE DATE,
+        START_RENT_FROM_DATE DATE,
+        LEASE_START_DATE DATE,
+        LEASE_END_DATE DATE,
+        LEASE_DETAILS TEXT,
+        WORK_ADDRESS TEXT,
+        EMERGENCY_CONTACT_PERSON TEXT,
+        EMERGENCY_CONTACT_NO TEXT,
+        TENANT_EMAIL_ID TEXT,
+        TENANT_ID_VERIFIED TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE TAKE_RENT_TABLE(
+        ID INTEGER PRIMARY KEY,
+        ROOM_NO TEXT,
+        TAKE_RENT_NO_OF_MONTHS CHAR(20) DEFAULT '1 Month',
+        ROOM_RENT INTEGER,
+        OLD_READING INTEGER,
+        NEW_READING INTEGER,
+        PER_UNIT_COST_OF_SINGLE_ROOM INTEGER,
+        TOTAL_ELECTRICITY_AMT INTEGER,
+        WATER_PLAN TEXT,
+        OLD_BALANCE INTEGER,
+        AMOUNT_ADDED_REMOVED TEXT,
+        TOTAL_AMOUNT INTEGER,
+        AMOUNT_PAID INTEGER,
+        BALANCE INTEGER,
+        TAKE_RENT_TIMESTAMP DATETIME DEFAULT (datetime('now','localtime')),
+        PLACE_NAME TEXT,
+        MONTH INTEGER,
+        YEAR INTEGER,
+        TENANT_ID INTEGER,
+        TAKE_RENT_EXTRA TEXT,
+        UPDATABLE TEXT DEFAULT 'NO'
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE UTILITY_TABLE(
+        UTILITY_ID INTEGER PRIMARY KEY,
+        PLACE_NAME TEXT,
+        UTILITY_TIMESTAMP DATETIME,
+        UTILITY_METER_NO TEXT,
+        UTILITY_DATE_MONTH INTEGER,
+        UTILITY_DATE_YEAR INTEGER,
+        UTILITY_REMARKS TEXT,
+        UTILITY_EXTRA TEXT,
+        UTILITY_OLD_READING INTEGER,
+        UTILITY_NEW_READING INTEGER
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE BILL_TABLE(
+        BILL_ID INTEGER PRIMARY KEY,
+        PLACE_NAME TEXT,
+        BILL_OLD_UNIT INTEGER,
+        BILL_NEW_UNIT INTEGER,
+        BILL_TIMESTAMP DATETIME,
+        BILL_NO_OF_MONTHS INTEGER,
+        BILL_STARTING_MONTH INTEGER,
+        BILL_ENDING_MONTH INTEGER,
+        BILL_YEAR INTEGER,
+        BILL_PIC_LOC TEXT,
+        BILL_AMOUNT INTEGER,
+        BILL_AMOUNT_PAID INTEGER,
+        BILL_UNITS_TRANSFERRED_TO_NEXT_BILL INTEGER DEFAULT 0,
+        BILL_REMARKS TEXT,
+        BILL_EXTRA_INT INTEGER,
+        BILL_EXTRA_STRING TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE PLACE_EXPENSE_TABLE(
+        EXPENSE_ID INTEGER PRIMARY KEY,
+        PLACE_NAME TEXT,
+        EXPENSE_TIMESTAMP DATETIME,
+        EXPENSE_TYPE TEXT,
+        EXPENSE_REMARKS TEXT,
+        EXPENSE_PIC_LOC TEXT,
+        EXPENSE_DURATION_OF_PAYMENT TEXT,
+        EXPENSE_AMT_SPEND INTEGER,
+        EXPENSE_MONTH TEXT,
+        EXPENSE_YEAR TEXT,.
+        EXPENSE_DISTRIBUTE_ROOMS TEXT,
+        EXPENSE_EXTRA TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE EXTRA_TABLE(
+        EXTRA_TABLE_ID INTEGER PRIMARY KEY,
+        EXTRA_TABLE_STRING TEXT,
+        EXTRA_TABLE_STRING_TWO TEXT,
+        EXTRA_TABLE_INT INTEGER,
+        EXTRA_TABLE_TIMESTAMP DATETIME
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE APP_SETTINGS_TABLE(
+        APP_SETTINGS_TABLE_KEY TEXT PRIMARY KEY,
+        APP_SETTINGS_TABLE_VALUE TEXT,
+        APP_SETTINGS_TABLE_TIMESTAMP DATETIME
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE NOTIFICATION_TABLE(
+        NOTIFICATION_ID INTEGER PRIMARY KEY,
+        NOTIFICATION_PLACE_ID TEXT DEFAULT 'true',
+        NOTIFICATION_ENABLED TEXT DEFAULT 'true',
+        NOTIFICATION_SOUND INTEGER DEFAULT 1,
+        NOTIFICATION_VIBRATION INTEGER DEFAULT 1,
+        NOTIFICATION_HIGH_PRIORITY INTEGER DEFAULT 1,
+        NOTIFICATION_MERGE INTEGER DEFAULT 1,
+        NOTIFICATION_FREQUENCY TEXT DEFAULT '1_D',
+        NOTIFICATION_TIME TEXT DEFAULT '10:00',
+        NOTIFICATION_SNOOZE DATETIME,
+        NOTIFICATION_RENT_DUE_REMINDER INTEGER DEFAULT 3,
+        NOTIFICATION_RENT_OVERDUE_REMINDER INTEGER DEFAULT 3,
+        NOTIFICATION_RENT_PAID_STATUS_MODE TEXT DEFAULT 'ALL'
+      )
+    ''');
+  }
+}

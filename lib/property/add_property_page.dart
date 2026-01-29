@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:developer' as developer;
 import 'package:provider/provider.dart'; // Import provider
-import 'package:myapp/property/property.dart'; // Import Property model
+import 'package:myapp/models/property.dart'; // Import correct Property model
 import 'package:myapp/providers/property_provider.dart'; // Import PropertyProvider
 
 class AddPropertyPage extends StatefulWidget {
@@ -50,12 +50,15 @@ class _AddPropertyPageState extends State<AddPropertyPage> {
       developer.log('Email ID: ${_emailIdController.text}', name: 'AddPropertyPage');
       developer.log('Website: ${_websiteController.text}', name: 'AddPropertyPage');
 
-      // Create a new Property object with only id, name, address, and createdAt
+      // Create a new Property object with the correct structure
       final newProperty = Property(
-        id: DateTime.now().millisecondsSinceEpoch.toString(), // Simple unique ID
-        name: _placeNameController.text,
-        address: _addressController.text,
-        createdAt: DateTime.now().toIso8601String(), // Current timestamp as string
+        placeName: _placeNameController.text,
+        placeAddress: _addressController.text,
+        placeOwner: _ownerNameController.text,
+        placeMobileNo: _mobileNoController.text,
+        placeEmailId: _emailIdController.text,
+        placeWebsite: _websiteController.text,
+        placeTimestamp: DateTime.now().toIso8601String(),
       );
 
       // Add the new property to the PropertyProvider

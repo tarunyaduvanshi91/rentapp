@@ -1,4 +1,4 @@
-import 'package:myapp/tenants/tenant.dart'; // Keep if Tenant is still used elsewhere, though not in Room itself now.
+// Keep if Tenant is still used elsewhere, though not in Room itself now.
 
 // Removed enum RentCalculationMethod as it's no longer used in the simplified Room class.
 
