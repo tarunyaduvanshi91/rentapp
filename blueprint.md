@@ -29,16 +29,10 @@ The application follows a modern, visually appealing design with a purple-based 
 *   **Billing and Expenses:** Tracks bills and expenses associated with properties.
 *   **Reporting:** Generates reports on various aspects of property management.
 
-## Current Task: Preview Build Generation
+## Current Task: Implement Property Menu Actions
 
 ### Plan
 
-1.  **Resolve Test Failures:** The initial attempts to run tests were unsuccessful due to issues with the `flutter_svg` package and its test utilities. The following steps were taken to resolve this:
-    *   Removed the `flutter_svg_test` dependency.
-    *   Attempted to mock the HTTP client to handle SVG network requests, but this proved to be complex and resulted in further errors.
-    *   Replaced the `SvgPicture.network` widget with a standard `Icon` widget in the `DashboardScreen` to eliminate the network dependency.
-    *   Cleaned up the `widget_test.dart` file to remove all unnecessary mocking code, resulting in a simple and stable test.
-
-2.  **Generate Preview Builds:** With the tests passing, the following builds were generated:
-    *   Web build
-    *   Android APK build
+1.  **Previous Fix:** The `PropertyMenuScreen` was updated to use native Flutter `Icon` widgets, resolving crash/network issues.
+2.  **Current Goal:** Implement functionality for the menu items, starting with "Take Rent".
+3.  **Action:** Define the logic for the "Take Rent" button.

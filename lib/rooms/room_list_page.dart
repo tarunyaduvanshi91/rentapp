@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:myapp/models/room.dart';
 import 'package:myapp/providers/room_provider.dart';
 import 'package:myapp/rooms/add_room_page.dart';
@@ -19,11 +19,36 @@ class RoomListPage extends StatelessWidget {
       body: Consumer<RoomProvider>(
         builder: (context, roomProvider, child) {
           final roomsForPlace = roomProvider.rooms
-              .where((room) => room.placeName == placeId)
+              .where((room) =>
+                  room.placeName?.trim().toLowerCase() ==
+                  placeId.trim().toLowerCase())
               .toList();
 
           if (roomsForPlace.isEmpty) {
-            return const Center(child: Text('No rooms added for this place yet.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'No rooms added for this place yet.',
+                    style: GoogleFonts.poppins(
+                        fontSize: 16, color: Colors.grey[700]),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => AddRoomPage(placeId: placeId),
+                        ),
+                      );
+                    },
+                    child: const Text('Add Room'),
+                  ),
+                ],
+              ),
+            );
           }
 
           return ListView.builder(
@@ -31,7 +56,8 @@ class RoomListPage extends StatelessWidget {
             itemBuilder: (context, index) {
               final Room room = roomsForPlace[index];
               return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: ListTile(
                   title: Text(room.roomNo ?? 'No Name'),
                   trailing: Text('₹${room.roomRent ?? 0}'),

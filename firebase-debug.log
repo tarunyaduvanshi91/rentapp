@@ -1,69 +1,47 @@
-[debug] [2026-01-29T10:52:20.982Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:20.987Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:20.988Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:20.989Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:20.990Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:20.990Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:20.991Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[debug] [2026-01-29T10:52:21.008Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:21.008Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:21.008Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[debug] [2026-01-29T10:52:21.109Z] No OAuth tokens found
-[debug] [2026-01-29T10:52:21.110Z] No OAuth tokens found
-[debug] [2026-01-29T10:52:21.110Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:21.110Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:21.112Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com [none]
-[debug] [2026-01-29T10:52:21.112Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com x-goog-quota-user=projects/
-[debug] [2026-01-29T10:52:21.137Z] No OAuth tokens found
-[debug] [2026-01-29T10:52:21.137Z] No OAuth tokens found
-[debug] [2026-01-29T10:52:21.137Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:21.137Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:21.137Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com [none]
-[debug] [2026-01-29T10:52:21.137Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com x-goog-quota-user=projects/
-[debug] [2026-01-29T10:52:22.095Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com 400
-[debug] [2026-01-29T10:52:22.095Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com [omitted]
-[debug] [2026-01-29T10:52:22.097Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com 400
-[debug] [2026-01-29T10:52:22.097Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects//services/firebaseappdistribution.googleapis.com [omitted]
-[debug] [2026-01-29T10:52:22.098Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.099Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.099Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.100Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.100Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:22.100Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[debug] [2026-01-29T10:52:22.101Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.102Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.102Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:22.106Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.107Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.108Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.108Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.108Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:22.109Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[debug] [2026-01-29T10:52:22.109Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.110Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.110Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:22.112Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.113Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.113Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.114Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.114Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
-[debug] [2026-01-29T10:52:22.114Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[debug] [2026-01-29T10:52:22.115Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
-[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
-[debug] [2026-01-29T10:52:22.115Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
-[debug] [2026-01-29T10:52:22.115Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
+[debug] [2026-01-30T12:10:41.090Z] ----------------------------------------------------------------------
+[debug] [2026-01-30T12:10:41.093Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Yaduvanshi\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js serve --only hosting --project rent-app-39605509-74b0d
+[debug] [2026-01-30T12:10:41.093Z] CLI Version:   15.5.1
+[debug] [2026-01-30T12:10:41.093Z] Platform:      win32
+[debug] [2026-01-30T12:10:41.094Z] Node Version:  v22.22.0
+[debug] [2026-01-30T12:10:41.094Z] Time:          Fri Jan 30 2026 17:40:41 GMT+0530 (India Standard Time)
+[debug] [2026-01-30T12:10:41.094Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-01-30T12:10:43.084Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
+[debug] [2026-01-30T12:10:43.092Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-01-30T12:10:43.093Z] > authorizing via signed-in user (tarunyaduvanshi@gmail.com)
+[debug] [2026-01-30T12:10:43.093Z] [iam] checking project rent-app-39605509-74b0d for permissions ["firebase.projects.get"]
+[debug] [2026-01-30T12:10:43.094Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:43.094Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:43.096Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d:testIamPermissions [none]
+[debug] [2026-01-30T12:10:43.096Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d:testIamPermissions  x-goog-user-project=rent-app-39605509-74b0d
+[debug] [2026-01-30T12:10:43.096Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-01-30T12:10:44.661Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d:testIamPermissions 200
+[debug] [2026-01-30T12:10:44.661Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-01-30T12:10:44.663Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:44.663Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:44.664Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/rent-app-39605509-74b0d/services/cloudresourcemanager.googleapis.com [none]
+[debug] [2026-01-30T12:10:44.664Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/rent-app-39605509-74b0d/services/cloudresourcemanager.googleapis.com  x-goog-user-project=rent-app-39605509-74b0d
+[debug] [2026-01-30T12:10:48.423Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/rent-app-39605509-74b0d/services/cloudresourcemanager.googleapis.com 200
+[debug] [2026-01-30T12:10:48.423Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/rent-app-39605509-74b0d/services/cloudresourcemanager.googleapis.com [omitted]
+[debug] [2026-01-30T12:10:48.428Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:48.428Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:48.429Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d [none]
+[debug] [2026-01-30T12:10:48.758Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d 200
+[debug] [2026-01-30T12:10:48.758Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/rent-app-39605509-74b0d {"projectNumber":"1090331790009","projectId":"rent-app-39605509-74b0d","lifecycleState":"ACTIVE","name":"Firebase app","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-01-27T15:33:34.068162Z"}
+[debug] [2026-01-30T12:10:48.761Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:48.761Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:48.762Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/sites 
+[debug] [2026-01-30T12:10:50.711Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/sites 200
+[debug] [2026-01-30T12:10:50.711Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/sites {"sites":[{"name":"projects/rent-app-39605509-74b0d/sites/rent-app-39605509-74b0d","defaultUrl":"https://rent-app-39605509-74b0d.web.app","type":"DEFAULT_SITE"}]}
+[debug] [2026-01-30T12:10:50.711Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:50.711Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:50.712Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/webApps/-/config [none]
+[debug] [2026-01-30T12:10:51.663Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/webApps/-/config 200
+[debug] [2026-01-30T12:10:51.663Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d/webApps/-/config {"projectId":"rent-app-39605509-74b0d","appId":"1:1090331790009:web:0844adf4f428b432856968","storageBucket":"rent-app-39605509-74b0d.firebasestorage.app","apiKey":"AIzaSyCrwHUvHbJq7tJGcE0O7jp7p3FcZw6AwZ8","authDomain":"rent-app-39605509-74b0d.firebaseapp.com","messagingSenderId":"1090331790009","projectNumber":"1090331790009","version":"2"}
+[debug] [2026-01-30T12:10:51.677Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:51.677Z] Checked if tokens are valid: true, expires at: 1769777768512
+[debug] [2026-01-30T12:10:51.677Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d [none]
+[debug] [2026-01-30T12:10:52.037Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d 200
+[debug] [2026-01-30T12:10:52.037Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rent-app-39605509-74b0d {"projectId":"rent-app-39605509-74b0d","projectNumber":"1090331790009","displayName":"Firebase app","name":"projects/rent-app-39605509-74b0d","resources":{"hostingSite":"rent-app-39605509-74b0d"},"state":"ACTIVE","etag":"1_8c960f01-5cc2-425a-a009-cb6b77a1b4a2"}
+[info] i  hosting[rent-app-39605509-74b0d]: Serving hosting files from: build/web {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mbuild/web\u001b[22m"}}
+[info] +  hosting[rent-app-39605509-74b0d]: Local server: http://localhost:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://localhost:5000\u001b[22m\u001b[24m"}}

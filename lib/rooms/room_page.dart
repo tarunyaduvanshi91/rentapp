@@ -12,9 +12,7 @@ class RoomPage extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Rooms'),
-      ),
+      appBar: AppBar(title: const Text('Rooms')),
       body: ListView.builder(
         itemCount: rooms.length,
         itemBuilder: (context, index) {

@@ -3,10 +3,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:myapp/models/room.dart';
 import 'package:myapp/providers/room_provider.dart';
 import 'package:myapp/rent/take_rent_page.dart';
+import 'package:myapp/rooms/add_room_page.dart';
 import 'package:provider/provider.dart';
 
 class TakeRentRoomListPage extends StatefulWidget {
-  const TakeRentRoomListPage({super.key});
+  final String placeId;
+
+  const TakeRentRoomListPage({super.key, required this.placeId});
 
   @override
   State<TakeRentRoomListPage> createState() => _TakeRentRoomListPageState();
@@ -36,11 +39,14 @@ class _TakeRentRoomListPageState extends State<TakeRentRoomListPage> {
   Widget build(BuildContext context) {
     final roomProvider = Provider.of<RoomProvider>(context);
     final rooms = roomProvider.rooms.where((room) {
+      final placeMatch = room.placeName?.trim().toLowerCase() ==
+          widget.placeId.trim().toLowerCase();
       if (_searchQuery.isEmpty) {
-        return true;
+        return placeMatch;
       }
-      final roomMatch = room.roomNo?.toLowerCase().contains(_searchQuery) ?? false;
-      return roomMatch;
+      final roomMatch =
+          room.roomNo?.toLowerCase().contains(_searchQuery) ?? false;
+      return placeMatch && roomMatch;
     }).toList();
 
     return Scaffold(
@@ -56,9 +62,20 @@ class _TakeRentRoomListPageState extends State<TakeRentRoomListPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildSearchBar(),
-            Expanded(child: _buildRoomList(rooms)),
+            Expanded(child: _buildRoomList(context, rooms)),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AddRoomPage(placeId: widget.placeId),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -83,10 +100,30 @@ class _TakeRentRoomListPageState extends State<TakeRentRoomListPage> {
     );
   }
 
-  Widget _buildRoomList(List<Room> rooms) {
+  Widget _buildRoomList(BuildContext context, List<Room> rooms) {
     if (rooms.isEmpty) {
       return Center(
-        child: Text('No rooms found.', style: GoogleFonts.poppins(fontSize: 16, color: Colors.grey[700])),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'No rooms found for this property.',
+              style: GoogleFonts.poppins(fontSize: 16, color: Colors.grey[700]),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AddRoomPage(placeId: widget.placeId),
+                  ),
+                );
+              },
+              child: const Text('Add Room'),
+            ),
+          ],
+        ),
       );
     }
 
@@ -115,12 +152,10 @@ class RoomCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => TakeRentPage(room: room),
-              ),
-            );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => TakeRentPage(room: room)),
+          );
         },
         borderRadius: BorderRadius.circular(12),
         child: Padding(
@@ -133,17 +168,27 @@ class RoomCard extends StatelessWidget {
                 children: [
                   Text(
                     room.roomNo ?? '',
-                    style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.poppins(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                   Text(
+                  Text(
                     'ID: ${room.roomId}',
-                    style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      color: Colors.grey[600],
+                    ),
                   ),
                 ],
               ),
-               Text(
+              Text(
                 '₹${room.roomRent}',
-                style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green),
+                style: GoogleFonts.poppins(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green,
+                ),
               ),
             ],
           ),

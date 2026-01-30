@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class PropertyMenuScreen extends StatelessWidget {
   final String propertyName;
   final String propertyAddress;
 
-  const PropertyMenuScreen(
-      {super.key, required this.propertyName, required this.propertyAddress});
+  const PropertyMenuScreen({
+    super.key,
+    required this.propertyName,
+    required this.propertyAddress,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,10 @@ class PropertyMenuScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(propertyName, style: const TextStyle(fontSize: 18)),
-            Text(propertyAddress, style: const TextStyle(fontSize: 14, color: Colors.white70)),
+            Text(
+              propertyAddress,
+              style: const TextStyle(fontSize: 14, color: Colors.white70),
+            ),
           ],
         ),
         backgroundColor: Colors.deepPurple,
@@ -28,36 +33,16 @@ class PropertyMenuScreen extends StatelessWidget {
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
           children: [
-            _buildMenuItem(
-              context,
-              'TAKE RENT',
-              'https://www.svgrepo.com/show/521639/money-cash.svg',
-              () {},
-            ),
-            _buildMenuItem(
-              context,
-              'ROOMS',
-              'https://www.svgrepo.com/show/522514/sofa.svg',
-              () {},
-            ),
+            _buildMenuItem(context, 'TAKE RENT', Icons.attach_money, () {}),
+            _buildMenuItem(context, 'ROOMS', Icons.bed, () {}),
             _buildMenuItem(
               context,
               'NOTIFICATIONS',
-              'https://www.svgrepo.com/show/521845/bell.svg',
+              Icons.notifications,
               () {},
             ),
-            _buildMenuItem(
-              context,
-              'UPDATE PLACE',
-              'https://www.svgrepo.com/show/522036/refresh-cw.svg',
-              () {},
-            ),
-            _buildMenuItem(
-              context,
-              'PLACE LOGS',
-              'https://www.svgrepo.com/show/522332/clipboard.svg',
-              () {},
-            ),
+            _buildMenuItem(context, 'UPDATE PLACE', Icons.update, () {}),
+            _buildMenuItem(context, 'PLACE LOGS', Icons.history, () {}),
           ],
         ),
       ),
@@ -65,7 +50,11 @@ class PropertyMenuScreen extends StatelessWidget {
   }
 
   Widget _buildMenuItem(
-      BuildContext context, String title, String iconUrl, VoidCallback onTap) {
+    BuildContext context,
+    String title,
+    IconData icon,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -76,12 +65,7 @@ class PropertyMenuScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.network(
-                iconUrl,
-                width: 60,
-                height: 60,
-                colorFilter: const ColorFilter.mode(Colors.deepPurple, BlendMode.srcIn),
-              ),
+              Icon(icon, size: 60, color: Colors.deepPurple),
               const SizedBox(height: 16),
               Text(
                 title,

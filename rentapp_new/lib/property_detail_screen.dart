@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'property.dart';
 
 class PropertyDetailScreen extends StatelessWidget {
@@ -13,9 +11,7 @@ class PropertyDetailScreen extends StatelessWidget {
     final property = dummyProperties.firstWhere((p) => p.id == propertyId);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(property.title),
-      ),
+      appBar: AppBar(title: Text(property.title)),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

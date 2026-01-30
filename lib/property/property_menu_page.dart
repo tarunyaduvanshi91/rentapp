@@ -26,23 +26,53 @@ class PropertyMenuPage extends StatelessWidget {
           mainAxisSpacing: 16,
           children: [
             _buildMenuCard(context, 'TAKE RENT', Icons.money, () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const TakeRentRoomListPage(),
-                ),
-              );
+              if (property.placeName != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        TakeRentRoomListPage(placeId: property.placeName!),
+                  ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Property name is missing.'),
+                  ),
+                );
+              }
             }),
             _buildMenuCard(context, 'ROOMS', Icons.room, () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => RoomListPage(placeId: property.placeTimestamp!),
+              if (property.placeName != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        RoomListPage(placeId: property.placeName!),
+                  ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Property name is missing.'),
+                  ),
+                );
+              }
+            }),
+            _buildMenuCard(context, 'NOTIFICATIONS', Icons.notifications, () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Notifications feature coming soon!'),
                 ),
               );
             }),
-            _buildMenuCard(context, 'NOTIFICATIONS', Icons.notifications, () {}),
-            _buildMenuCard(context, 'UPDATE PLACE', Icons.update, () {}),
+            _buildMenuCard(context, 'UPDATE PLACE', Icons.update, () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Update place feature coming soon!'),
+                ),
+              );
+            }),
           ],
         ),
       ),
@@ -50,7 +80,11 @@ class PropertyMenuPage extends StatelessWidget {
   }
 
   Widget _buildMenuCard(
-      BuildContext context, String title, IconData icon, VoidCallback onTap) {
+    BuildContext context,
+    String title,
+    IconData icon,
+    VoidCallback onTap,
+  ) {
     return Card(
       child: InkWell(
         onTap: onTap,

@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'property.dart'; // Assuming property.dart is in the same directory
-import 'dart:math';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -14,11 +12,15 @@ class DashboardScreen extends StatelessWidget {
     // In a real app, this would come from the property data.
     final int occupiedProperties = 2;
     final int availableProperties = totalProperties - occupiedProperties;
-    final double occupancyRate = totalProperties > 0 ? (occupiedProperties / totalProperties) : 0;
-    final double averageRent = totalProperties > 0
-        ? dummyProperties.map((p) => p.price).reduce((a, b) => a + b) / totalProperties
+    final double occupancyRate = totalProperties > 0
+        ? (occupiedProperties / totalProperties)
         : 0;
-    final double totalIncome = occupiedProperties * averageRent; // Simplified calculation
+    final double averageRent = totalProperties > 0
+        ? dummyProperties.map((p) => p.price).reduce((a, b) => a + b) /
+              totalProperties
+        : 0;
+    final double totalIncome =
+        occupiedProperties * averageRent; // Simplified calculation
 
     return Scaffold(
       appBar: AppBar(
@@ -35,9 +37,9 @@ class DashboardScreen extends StatelessWidget {
           children: [
             Text(
               'Dashboard Overview',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 24.0),
             GridView.count(
@@ -85,10 +87,16 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, {required String title, required String value, required IconData icon, required Color color}) {
+  Widget _buildStatCard(
+    BuildContext context, {
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color color,
+  }) {
     return Card(
       elevation: 4.0,
-      shadowColor: Colors.black.withOpacity(0.1),
+      shadowColor: Colors.black.withValues(alpha: 0.1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -98,19 +106,23 @@ class DashboardScreen extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 20,
-              backgroundColor: color.withOpacity(0.2),
+              backgroundColor: color.withValues(alpha: 0.2),
               child: Icon(icon, color: color, size: 24),
             ),
             const SizedBox(height: 12.0),
             Text(
               value,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 4.0),
             Text(
               title,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
               textAlign: TextAlign.center,
             ),
           ],
@@ -119,10 +131,14 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOccupancyChart(BuildContext context, double occupancyRate, double totalIncome) {
+  Widget _buildOccupancyChart(
+    BuildContext context,
+    double occupancyRate,
+    double totalIncome,
+  ) {
     return Card(
       elevation: 4.0,
-      shadowColor: Colors.black.withOpacity(0.1),
+      shadowColor: Colors.black.withValues(alpha: 0.1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -138,12 +154,16 @@ class DashboardScreen extends StatelessWidget {
                     value: occupancyRate,
                     strokeWidth: 8.0,
                     backgroundColor: Colors.grey.shade300,
-                    valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.primary),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      Theme.of(context).colorScheme.primary,
+                    ),
                   ),
                   Center(
                     child: Text(
                       '${(occupancyRate * 100).toStringAsFixed(0)}%',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -156,19 +176,23 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Occupancy Rate',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8.0),
                   Text(
                     'Estimated Monthly Income:',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
                   ),
                   Text(
                     '\$${totalIncome.toStringAsFixed(2)}',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Colors.green.shade700,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      color: Colors.green.shade700,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),

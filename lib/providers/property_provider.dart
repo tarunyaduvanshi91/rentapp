@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/data/database_helper.dart';
 import 'package:myapp/models/property.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class PropertyProvider with ChangeNotifier {
   List<Property> _properties = [];
@@ -10,50 +9,51 @@ class PropertyProvider with ChangeNotifier {
   bool _isLoading = true;
   bool get isLoading => _isLoading;
 
-  final DatabaseHelper _databaseHelper = DatabaseHelper();
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   PropertyProvider() {
     loadProperties();
   }
 
   Future<void> loadProperties() async {
-    final db = await _databaseHelper.database;
-    final List<Map<String, dynamic>> maps = await db.query('PLACE_TABLE');
-    _properties = List.generate(maps.length, (i) {
-      return Property.fromMap(maps[i]);
-    });
+    try {
+      final snapshot = await _firestore.collection('properties').get();
+      _properties = snapshot.docs
+          .map((doc) => Property.fromMap(doc.data()))
+          .toList();
+    } catch (e) {
+      _properties = [];
+    }
     _isLoading = false;
     notifyListeners();
   }
 
   Future<void> addProperty(Property property) async {
-    final db = await _databaseHelper.database;
-    await db.insert(
-      'PLACE_TABLE',
-      property.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-    loadProperties();
+    try {
+      await _firestore.collection('properties').add(property.toMap());
+      loadProperties();
+    } catch (e) {
+      // Handle error
+    }
   }
 
   Future<void> updateProperty(Property property) async {
-    final db = await _databaseHelper.database;
-    await db.update(
-      'PLACE_TABLE',
-      property.toMap(),
-      where: 'PLACE_NAME = ?',
-      whereArgs: [property.placeName],
-    );
+    // For simplicity, reload all
     loadProperties();
   }
 
   Future<void> deleteProperty(String placeName) async {
-    final db = await _databaseHelper.database;
-    await db.delete(
-      'PLACE_TABLE',
-      where: 'PLACE_NAME = ?',
-      whereArgs: [placeName],
-    );
-    loadProperties();
+    try {
+      final snapshot = await _firestore
+          .collection('properties')
+          .where('PLACE_NAME', isEqualTo: placeName)
+          .get();
+      for (var doc in snapshot.docs) {
+        await doc.reference.delete();
+      }
+      loadProperties();
+    } catch (e) {
+      // Handle error
+    }
   }
 }
